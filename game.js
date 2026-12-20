@@ -3447,6 +3447,59 @@
     return Math.round(n2).toLocaleString("en-US");
   }
 
+  // src/render/spriteCache.ts
+  var MAX_ENTRIES = 160;
+  var entries = /* @__PURE__ */ new Map();
+  function paintEntry(e, bounds, paint) {
+    const x = Math.floor(bounds.x);
+    const y = Math.floor(bounds.y);
+    const w = Math.max(1, Math.ceil(bounds.x + bounds.w) - x);
+    const h = Math.max(1, Math.ceil(bounds.y + bounds.h) - y);
+    e.x = x;
+    e.y = y;
+    e.w = w;
+    e.h = h;
+    if (e.canvas.width !== w || e.canvas.height !== h) {
+      e.canvas.width = w;
+      e.canvas.height = h;
+    }
+    const c = e.ctx;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = "source-over";
+    c.shadowColor = "transparent";
+    c.shadowBlur = 0;
+    c.shadowOffsetX = 0;
+    c.shadowOffsetY = 0;
+    c.lineWidth = 1;
+    c.lineJoin = "miter";
+    c.setLineDash([]);
+    c.clearRect(0, 0, w, h);
+    c.save();
+    c.translate(-x, -y);
+    paint(c);
+    c.restore();
+  }
+  function drawCachedSprite(ctx, key, bounds, paint) {
+    let e = entries.get(key);
+    if (e) {
+      entries.delete(key);
+      entries.set(key, e);
+    } else {
+      if (entries.size >= MAX_ENTRIES) {
+        const oldestKey = entries.keys().next().value;
+        e = entries.get(oldestKey);
+        entries.delete(oldestKey);
+      } else {
+        const canvas = document.createElement("canvas");
+        e = { canvas, ctx: canvas.getContext("2d"), x: 0, y: 0, w: 0, h: 0 };
+      }
+      paintEntry(e, bounds, paint);
+      entries.set(key, e);
+    }
+    ctx.drawImage(e.canvas, e.x, e.y);
+  }
+
   // src/render/units.ts
   var OUT = "#0f161d";
   var OL = 2;
@@ -4828,7 +4881,47 @@
       ctx.restore();
     }
   }
-  function drawUnitSprite(ctx, type, a, t) {
+  function drawUnitSprite(ctx, type, a, t, phase = 0) {
+    drawCachedSprite(ctx, unitSpriteKey(type, a, t, phase), unitBounds(type), (c) => paintUnitSprite(c, type, a, t));
+  }
+  function unitSpriteKey(type, a, t, phase) {
+    const armed = a.armed ?? true;
+    const rec = a.recoil ?? 0;
+    const muz = a.muzzle ?? 0;
+    const chg = a.charge ?? 0;
+    const prod = a.produce ?? 0;
+    const alt = a.gunAlt ?? 0;
+    const armP = a.armP ?? 1;
+    const hp = a.hpFrac ?? 1;
+    const active = rec > 0.01 || muz > 0.01 || !!a.flame || chg > 0.01 || prod > 0.01 || alt > 0.01 || !armed || armP < 0.995;
+    const step = active ? 1 / 30 : 1 / 20;
+    const bucket = Math.floor((t + phase % 4 / 4 * step) / step);
+    const q = (v, s2) => Math.round(v / s2);
+    return `${type}|${bucket}|${q(rec, 0.05)}|${q(muz, 0.05)}|${q(chg, 0.06)}|${a.flame ? 1 : 0}|${q(prod, 0.05)}|${q(alt, 0.03)}|${armed ? 1 : 0}|${q(armP, 0.02)}|${q(hp, 0.02)}|${a.icon ? 1 : 0}`;
+  }
+  var UNIT_BOUNDS = {
+    supply: [-43, -91, 64, 3],
+    rifle: [-26, -83, 78, 3],
+    gunner: [-39, -83, 100, 2],
+    shield: [-29, -97, 43, 3],
+    cryo: [-38, -85, 79, 3],
+    mine: [-23, -59, 51, 11],
+    flamer: [-37, -83, 79, 3],
+    mortar: [-47, -80, 54, 6],
+    sniper: [-41, -82, 128, 3],
+    railgun: [-47, -80, 114, 5],
+    atgm: [-53, -124, 123, 13],
+    drone: [-59, -112, 71, 1],
+    ew: [-96, -127, 59, 11],
+    tank: [-62, -117, 150, 2],
+    artillery: [-69, -136, 162, 2]
+  };
+  function unitBounds(type) {
+    const b = UNIT_BOUNDS[type];
+    const pad = 18;
+    return { x: b[0] - pad, y: b[1] - pad, w: b[2] - b[0] + pad * 2, h: b[3] - b[1] + pad * 2 };
+  }
+  function paintUnitSprite(ctx, type, a, t) {
     const armed = a.armed ?? true;
     const art = { ...a, armed };
     switch (type) {
@@ -4915,9 +5008,19 @@
       hpFrac: u.hp / u.maxHp
     };
     ctx.save();
-    if (u.hitT > 0) ctx.filter = `brightness(${1 + u.hitT * 3.2}) saturate(1.15)`;
-    drawUnitSprite(ctx, u.type, art, t);
+    drawUnitSprite(ctx, u.type, art, t, u.uid);
     ctx.restore();
+    if (u.hitT > 0) {
+      const k = clamp2(u.hitT / 0.16, 0, 1);
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const g = ctx.createRadialGradient(0, -42, 4, 0, -42, 50);
+      g.addColorStop(0, `rgba(255,250,236,${0.5 * k})`);
+      g.addColorStop(0.55, `rgba(255,214,150,${0.22 * k})`);
+      g.addColorStop(1, "rgba(255,180,100,0)");
+      fillCircle(ctx, 0, -42, 50, g);
+      ctx.restore();
+    }
     if (u.healT > 0) {
       const k = clamp2(u.healT / 0.7, 0, 1);
       ctx.save();
@@ -5971,7 +6074,36 @@
     }
     ctx.restore();
   }
-  function drawEnemySprite(ctx, type, art) {
+  function drawEnemySprite(ctx, type, art, phase = 0) {
+    drawCachedSprite(ctx, enemySpriteKey(type, art, phase), enemyBounds(type), (c) => paintEnemySprite(c, type, art));
+  }
+  function enemySpriteKey(type, art, phase) {
+    const shot = art.shotAnim ?? 0;
+    const fuse = art.fuseFrac ?? 0;
+    const hp = art.hpFrac ?? 1;
+    const bossPhase = art.phase ?? 1;
+    const active = !!art.attacking || shot > 0.01 || !!art.fusing || bossPhase > 1.05;
+    const step = active ? 1 / 30 : 1 / 20;
+    const bucket = Math.floor((art.t + phase % 4 / 4 * step) / step);
+    const q = (v, s2) => Math.round(v / s2);
+    return `e:${type}|${bucket}|${art.attacking ? 1 : 0}|${q(shot, 0.05)}|${art.fusing ? 1 : 0}|${q(fuse, 0.05)}|${bossPhase}|${q(hp, 0.02)}|${art.icon ? 1 : 0}`;
+  }
+  var ENEMY_BOUNDS = {
+    militia: [-53, -86, 29, 3],
+    shield: [-56, -97, 35, 4],
+    rider: [-76, -94, 86, 2],
+    bomber: [-32, -109, 48, 4],
+    rpg: [-77, -93, 73, 4],
+    juggernaut: [-58, -113, 47, 4],
+    elite: [-107, -107, 46, 9],
+    boss: [-187, -180, 102, 6]
+  };
+  function enemyBounds(type) {
+    const b = ENEMY_BOUNDS[type];
+    const pad = 18;
+    return { x: b[0] - pad, y: b[1] - pad, w: b[2] - b[0] + pad * 2, h: b[3] - b[1] + pad * 2 };
+  }
+  function paintEnemySprite(ctx, type, art) {
     switch (type) {
       case "militia":
         drawMilitia(ctx, art);
@@ -6006,7 +6138,7 @@
       const sc = size / 300;
       ctx.translate(cx + size * 0.08, cy + size * 0.3);
       ctx.scale(sc, sc);
-      drawLeviathan(ctx, { t, phase });
+      drawEnemySprite(ctx, "boss", { t, phase });
     } else {
       const sc = size / 124;
       ctx.translate(cx + size * 0.04, cy + size * 0.32);
@@ -6124,10 +6256,51 @@
       hpFrac: clamp2(e.hp / e.maxHp, 0, 1)
     };
     ctx.save();
-    if (e.hitFlash > 0) ctx.filter = `brightness(${1 + clamp2(e.hitFlash * 5, 0, 1.6)}) saturate(1.2)`;
-    if (slowed && !stunned) ctx.filter = `${ctx.filter && ctx.filter !== "none" ? ctx.filter + " " : ""}hue-rotate(-18deg) saturate(0.85) brightness(1.06)`;
-    drawEnemySprite(ctx, e.type, art);
+    drawEnemySprite(ctx, e.type, art, e.eid);
     ctx.restore();
+    if (slowed && !stunned) {
+      const fm = pulse(t * 4 + e.eid * 0.7, 1);
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const bx = isBoss ? -34 : 0;
+      const by = isBoss ? -110 : top * 0.52;
+      const br = isBoss ? 130 : 40;
+      const g = ctx.createRadialGradient(bx, by, 4, bx, by, br);
+      g.addColorStop(0, `rgba(105,195,255,${0.16 + 0.08 * fm})`);
+      g.addColorStop(1, "rgba(90,170,255,0)");
+      fillCircle(ctx, bx, by, br, g);
+      ctx.restore();
+      ctx.save();
+      ctx.globalAlpha = 0.65 + 0.25 * fm;
+      ctx.fillStyle = "rgba(196,242,255,0.92)";
+      const shards = isBoss ? 4 : 2;
+      for (let i = 0; i < shards; i++) {
+        const sx = bx + (i - (shards - 1) / 2) * (isBoss ? 44 : 20);
+        const sy = by - (isBoss ? 50 : 24) - i % 2 * 8;
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - 6);
+        ctx.lineTo(sx + 4.5, sy);
+        ctx.lineTo(sx, sy + 6);
+        ctx.lineTo(sx - 4.5, sy);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+    if (e.hitFlash > 0) {
+      const k = clamp2(e.hitFlash * 5, 0, 1);
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const bx = isBoss ? -34 : 0;
+      const by = isBoss ? -112 : top * 0.52;
+      const br = isBoss ? 150 : 46;
+      const g = ctx.createRadialGradient(bx, by, 6, bx, by, br);
+      g.addColorStop(0, `rgba(255,250,236,${0.55 * k})`);
+      g.addColorStop(0.5, `rgba(255,224,170,${0.26 * k})`);
+      g.addColorStop(1, "rgba(255,190,110,0)");
+      fillCircle(ctx, bx, by, br, g);
+      ctx.restore();
+    }
     if (stunned) {
       frostOverlay(ctx, e, t);
       if (isBoss) {
@@ -6680,17 +6853,83 @@
     ctx.restore();
   }
   var Hud = class {
+    constructor() {
+      this.hudCanvas = null;
+      this.hudCtx = null;
+      this.hudSig = "";
+      this.engineIds = /* @__PURE__ */ new WeakMap();
+      this.nextEngineId = 1;
+    }
+    engineId(eng) {
+      let id = this.engineIds.get(eng);
+      if (id === void 0) {
+        id = this.nextEngineId++;
+        this.engineIds.set(eng, id);
+      }
+      return id;
+    }
+    signature(app, eng) {
+      const animated = !!app.hover || !!app.selectedUnit || !!app.targetingSupport || app.shovelMode || !!app.banner || !!app.toast;
+      const tb = Math.floor(app.t * (animated ? 30 : 15));
+      const cleared = Object.keys(app.save.cleared).sort().map((id) => `${id}${app.save.cleared[id]?.stars ?? 0}`).join(",");
+      let alive = 0;
+      for (const e of eng.enemies) if (!e.dead) alive++;
+      let boss = "";
+      for (const e of eng.enemies) {
+        if (!e.dead && e.type === "boss") {
+          boss = `${Math.ceil(e.hp)}/${Math.ceil(e.maxHp)}/${e.phase}`;
+          break;
+        }
+      }
+      let cds = "";
+      for (const lay of UNIT_CARDS) {
+        const c = eng.getCard(lay.unit);
+        cds += `${c && c.cd > 1e-3 ? Math.ceil(c.cd * 10) : 0},`;
+      }
+      for (const lay of SUPPORT_CARDS) {
+        const s2 = eng.getSupport(lay.support);
+        cds += `${s2 && s2.cd > 1e-3 ? Math.ceil(s2.cd * 10) : 0},`;
+      }
+      const pressed = app.pressed ? `${app.pressed.key}@${Math.floor(app.pressed.t * 20)}` : "";
+      const cell = app.selectedCell ? `${app.selectedCell.row}:${app.selectedCell.col}` : "";
+      const info = app.selectedInfo ? `${Math.ceil(app.selectedInfo.hp)}/${app.selectedInfo.maxHp}` : "";
+      const banner = app.banner ? `${app.banner.title}|${app.banner.sub}|${app.banner.color}|${Math.floor(app.banner.t * 30)}` : "";
+      return `h2|${this.engineId(eng)}|${tb}|${hitKey(app.hover)}|${pressed}|${app.selectedUnit ?? ""}|${app.targetingSupport ?? ""}|${app.shovelMode ? 1 : 0}|${cell}|${info}|${app.hint ?? ""}|${banner}|${app.toast && app.toast.t < app.toast.dur ? 1 : 0}|${eng.funds}|${eng.wavesStarted}|${Math.floor(eng.time * 15)}|${eng.level.id}|${cleared}|${alive}|${boss}|${cds}`;
+    }
     draw(ctx, app) {
       if (!app.engine) return;
       const eng = app.engine;
-      const t = app.t;
+      if (!this.hudCanvas) {
+        this.hudCanvas = document.createElement("canvas");
+        this.hudCanvas.width = W;
+        this.hudCanvas.height = H;
+        this.hudCtx = this.hudCanvas.getContext("2d");
+        this.hudSig = "";
+      }
+      const sig = this.signature(app, eng);
+      if (sig !== this.hudSig && this.hudCtx) {
+        const hctx = this.hudCtx;
+        hctx.setTransform(1, 0, 0, 1, 0, 0);
+        hctx.globalAlpha = 1;
+        hctx.globalCompositeOperation = "source-over";
+        hctx.shadowColor = "transparent";
+        hctx.shadowBlur = 0;
+        hctx.shadowOffsetX = 0;
+        hctx.shadowOffsetY = 0;
+        hctx.clearRect(0, 0, W, H);
+        const t = app.t;
+        hctx.save();
+        this.drawTopBar(hctx, app, eng, t);
+        this.drawBossBar(hctx, eng, t);
+        drawBanner(hctx, app);
+        this.drawDock(hctx, app, eng, t);
+        this.drawTooltip(hctx, app, eng);
+        this.drawHint(hctx, app);
+        hctx.restore();
+        this.hudSig = sig;
+      }
       ctx.save();
-      this.drawTopBar(ctx, app, eng, t);
-      this.drawBossBar(ctx, eng, t);
-      drawBanner(ctx, app);
-      this.drawDock(ctx, app, eng, t);
-      this.drawTooltip(ctx, app, eng);
-      this.drawHint(ctx, app);
+      ctx.drawImage(this.hudCanvas, 0, 0, W, H);
       ctx.restore();
     }
     drawTopBar(ctx, app, eng, t) {
@@ -11596,7 +11835,7 @@
         iconRight: true
       });
     }
-    txt(ctx, "IRON VEIL // FIELD TERMINAL v1.1", 136, H - 28, { size: 12, weight: 600, font: FONT_TECH, color: "rgba(150,172,196,0.72)", letterSpacing: 2.4 });
+    txt(ctx, "IRON VEIL // FIELD TERMINAL v1.1.1", 136, H - 28, { size: 12, weight: 600, font: FONT_TECH, color: "rgba(150,172,196,0.72)", letterSpacing: 2.4 });
     txt(ctx, "\xA9 2036 IRON VEIL DEFENSE INITIATIVE \xB7 ALL CHANNELS ENCRYPTED", W - 36, H - 28, {
       size: 12,
       weight: 600,
@@ -14648,7 +14887,7 @@
     window.__IRON_VEIL__ = { app, renderer, audio };
     let dpr = 1;
     const fit = () => {
-      const nextDpr = Math.min(1.5, Math.max(1, window.devicePixelRatio || 1));
+      const nextDpr = Math.min(1, Math.max(1, window.devicePixelRatio || 1));
       const bw = Math.round(W * nextDpr);
       const bh = Math.round(H * nextDpr);
       if (dpr !== nextDpr || canvas.width !== bw || canvas.height !== bh) {
