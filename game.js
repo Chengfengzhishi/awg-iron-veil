@@ -34,7 +34,12 @@
     "flamer",
     "mortar",
     "sniper",
-    "railgun"
+    "railgun",
+    "atgm",
+    "drone",
+    "ew",
+    "tank",
+    "artillery"
   ];
   var UNIT_DEFS = {
     supply: {
@@ -216,6 +221,96 @@
         { label: "\u5C04\u51FB\u5468\u671F", value: "3.2\u79D2" },
         { label: "\u8010\u4E45", value: "380" }
       ]
+    },
+    atgm: {
+      id: "atgm",
+      name: "\u653B\u9876\u5BFC\u5F39\u7EC4",
+      en: "TOP-ATTACK ATGM",
+      role: "\u53CD\u88C5\u7532 / \u653B\u9876",
+      desc: "\u53D1\u5C04\u653B\u9876\u5BFC\u5F39\u8D8A\u8FC7\u63A9\u4F53\u547D\u4E2D\u9635\u7EBF\u6700\u524D\u7684\u88C5\u7532\u76EE\u6807\u3002\u5BF9\u76FE\u5175\u3001\u91CD\u88C5\u5175\u3001\u7CBE\u82F1\u536B\u961F\u4E0E\u5229\u7EF4\u5766\u4F24\u5BB3 \xD71.6\uFF0C\u5E76\u6E85\u5C04\u5468\u56F4\u654C\u4EBA\u3002",
+      cost: 225,
+      cooldown: 9,
+      hp: 300,
+      unlockLevel: 1,
+      accent: "#ffb347",
+      accent2: "#8a4a2a",
+      stats: [
+        { label: "\u653B\u9876\u4F24\u5BB3", value: "140\uFF08\u88C5\u7532 \xD71.6\uFF09" },
+        { label: "\u53D1\u5C04\u5468\u671F", value: "4.8\u79D2" },
+        { label: "\u6E85\u5C04", value: "48 \xB7 \u534A\u5F84 66" }
+      ]
+    },
+    drone: {
+      id: "drone",
+      name: "\u65E0\u4EBA\u673A\u8702\u7FA4",
+      en: "FPV DRONE SWARM",
+      role: "\u65E0\u4EBA\u4F5C\u6218 / \u5168\u57DF",
+      desc: "\u540C\u65F6\u653E\u51FA\u4E24\u67B6 FPV \u81EA\u6740\u65E0\u4EBA\u673A\uFF0C\u8DE8\u901A\u9053\u9501\u5B9A\u6700\u63A5\u8FD1\u9632\u7EBF\u7684\u4E24\u4E2A\u4E0D\u540C\u654C\u4EBA\uFF0C\u5404\u81EA\u4FEF\u51B2\u8D77\u7206\u3002",
+      cost: 200,
+      cooldown: 10,
+      hp: 240,
+      unlockLevel: 2,
+      accent: "#8ce99a",
+      accent2: "#365d4c",
+      stats: [
+        { label: "\u5355\u673A\u4F24\u5BB3", value: "70 + \u6E85\u5C04 35" },
+        { label: "\u51FA\u51FB\u5468\u671F", value: "4.4\u79D2 / 2\u67B6" },
+        { label: "\u9501\u5B9A", value: "\u5168\u901A\u9053 \xB7 \u4E0D\u540C\u76EE\u6807" }
+      ]
+    },
+    ew: {
+      id: "ew",
+      name: "\u7535\u5B50\u6218\u8F66",
+      en: "EW VEHICLE",
+      role: "\u7535\u78C1\u538B\u5236 / \u8F6F\u6740\u4F24",
+      desc: "\u91CA\u653E\u7535\u5B50\u5E72\u6270\u573A\uFF0C\u538B\u5236\u76F8\u90BB\u901A\u9053\u5185\u7206\u7834\u5175\u7684\u5F15\u4FE1\u3001\u706B\u7BAD\u5175\u7684\u9501\u5B9A\u4E0E\u5229\u7EF4\u5766\u7684\u5BFC\u5F39\u9F50\u5C04\uFF1B\u5E76\u5468\u671F\u91CA\u653E\u7535\u78C1\u8109\u51B2\u3002",
+      cost: 250,
+      cooldown: 12,
+      hp: 420,
+      unlockLevel: 2,
+      accent: "#74a8ff",
+      accent2: "#2f3f7a",
+      stats: [
+        { label: "\u5E72\u6270\u8303\u56F4", value: "\u672C\u8DEF + \u76F8\u90BB\u8DEF" },
+        { label: "\u8109\u51B2", value: "28 \u4F24\u5BB3 \xB7 \u7729\u6655 0.9\u79D2" },
+        { label: "\u8010\u4E45", value: "420" }
+      ]
+    },
+    tank: {
+      id: "tank",
+      name: "\u4E3B\u6218\u5766\u514B",
+      en: "MAIN BATTLE TANK",
+      role: "\u91CD\u88C5\u7A81\u51FB / \u88C5\u7532",
+      desc: "\u590D\u5408\u88C5\u7532\u51CF\u514D 35% \u6240\u53D7\u4F24\u5BB3\u3002\u4E3B\u70AE\u76F4\u51FB\u540C\u901A\u9053\u6700\u524D\u76EE\u6807\u5E76\u6E85\u5C04\u5468\u56F4\u654C\u4EBA\uFF0C\u5BF9\u88C5\u7532\u76EE\u6807\u989D\u5916\u9020\u6210 25% \u4F24\u5BB3\u3002",
+      cost: 450,
+      cooldown: 18,
+      hp: 1700,
+      unlockLevel: 3,
+      accent: "#c5d18a",
+      accent2: "#4d5b35",
+      stats: [
+        { label: "\u4E3B\u70AE\u4F24\u5BB3", value: "120 + \u6E85\u5C04 55" },
+        { label: "\u88C5\u7532\u51CF\u4F24", value: "35%" },
+        { label: "\u5C04\u7A0B", value: "\u7EA6 5.3 \u683C" }
+      ]
+    },
+    artillery: {
+      id: "artillery",
+      name: "\u81EA\u884C\u706B\u70AE",
+      en: "SELF-PROPELLED GUN",
+      role: "\u8FDC\u7A0B\u70AE\u51FB / \u5168\u57DF",
+      desc: "\u8DE8\u901A\u9053\u6D4B\u8DDD\u9F50\u5C04\u4E09\u53D1\u91CD\u69B4\u5F39\uFF0C\u81EA\u52A8\u8986\u76D6\u573A\u4E0A\u6700\u5BC6\u96C6\u7684\u654C\u7FA4\uFF0C\u6BCF\u53D1\u5BF9\u843D\u70B9\u534A\u5F84\u7EA6 1 \u683C\u5185\u7684\u654C\u4EBA\u9020\u6210\u8303\u56F4\u4F24\u5BB3\u3002",
+      cost: 400,
+      cooldown: 16,
+      hp: 380,
+      unlockLevel: 4,
+      accent: "#ff9c5a",
+      accent2: "#7a4730",
+      stats: [
+        { label: "\u5355\u53D1\u4F24\u5BB3", value: "100 \xD7 3 \u53D1" },
+        { label: "\u9F50\u5C04\u5468\u671F", value: "5.0\u79D2" },
+        { label: "\u8986\u76D6", value: "\u5168\u901A\u9053 \xB7 \u81EA\u52A8\u805A\u7C07" }
+      ]
     }
   };
   var SUPPORT_ORDER = ["airstrike", "emp", "repair", "shovel"];
@@ -273,6 +368,7 @@
     if (unlockLevel <= 1) return "";
     if (unlockLevel === 2) return "\u901A\u5173\u300C\u6C99\u4E18\u524D\u54E8\u300D\u89E3\u9501";
     if (unlockLevel === 3) return "\u901A\u5173\u300C\u9713\u8679\u9AD8\u67B6\u300D\u89E3\u9501";
+    if (unlockLevel === 4) return "\u901A\u5173\u300C\u6781\u5BD2\u8D27\u573A\u300D\u89E3\u9501";
     return "\u7EE7\u7EED\u63A8\u8FDB\u6218\u5F79\u89E3\u9501";
   }
   var SUPPLY_PRODUCTION = {
@@ -314,6 +410,50 @@
   var SNIPER = {
     damage: 150,
     interval: 3.2
+  };
+  var ATGM = {
+    damage: 140,
+    armoredMult: 1.6,
+    splash: 48,
+    splashRadius: 66,
+    interval: 4.8,
+    flightTime: 1.15
+  };
+  var DRONE = {
+    damage: 70,
+    splash: 35,
+    splashRadius: 50,
+    interval: 4.4,
+    count: 2,
+    flightTime: 1.1
+  };
+  var EW = {
+    range: 1,
+    pulseInterval: 7,
+    pulseDamage: 28,
+    pulseStun: 0.9,
+    bossPulseDamage: 60,
+    bossPulseStun: 0.4,
+    firstDelay: 2.5,
+    jamAhead: 24
+  };
+  var TANK = {
+    damage: 120,
+    armoredMult: 1.25,
+    splash: 55,
+    splashRadius: 82,
+    interval: 2.8,
+    range: 620,
+    armorFactor: 0.65
+  };
+  var ARTILLERY = {
+    damage: 100,
+    radius: 96,
+    interval: 5,
+    flightTime: 1.25,
+    salvo: 3,
+    stagger: 0.16,
+    minSep: 110
   };
   var AIRSTRIKE = {
     bombDamage: 430,
@@ -452,6 +592,10 @@
       attackInterval: 2.4
     }
   };
+  var ARMORED_TYPES = /* @__PURE__ */ new Set(["shield", "juggernaut", "elite", "boss"]);
+  function isArmored(type) {
+    return ARMORED_TYPES.has(type);
+  }
   var BOMBER = {
     fuseTime: 1.15,
     blastRadius: 128,
@@ -939,7 +1083,7 @@
       crateMin: 8.5,
       crateMax: 11.5,
       waves: L1_WAVES,
-      rewards: ["\u89E3\u9501 \u72D9\u51FB\u624B \xB7 \u6218\u5730\u7EF4\u4FEE", "\u5F00\u542F\u884C\u52A8\u300C\u9713\u8679\u9AD8\u67B6\u300D"],
+      rewards: ["\u89E3\u9501 \u72D9\u51FB\u624B \xB7 \u65E0\u4EBA\u673A\u8702\u7FA4 \xB7 \u7535\u5B50\u6218\u8F66 \xB7 \u6218\u5730\u7EF4\u4FEE", "\u5F00\u542F\u884C\u52A8\u300C\u9713\u8679\u9AD8\u67B6\u300D"],
       accent: "#ff9a45",
       objective: "\u5B88\u4F4F\u5168\u90E8 5 \u6761\u901A\u9053\uFF0C\u51FB\u9000\u8D64\u874E\u4FA6\u5BDF\u961F\u3002"
     },
@@ -958,7 +1102,7 @@
       briefing: [
         "\u66B4\u96E8\u51B2\u5237\u7740\u65B0\u6E2F\u5E02\u7684\u9AD8\u67B6\u6865\uFF0C\u9713\u8679\u706F\u4E0B\u5168\u662F\u5F15\u64CE\u7684\u8F70\u9E23\u3002",
         "\u654C\u4EBA\u6D3E\u51FA\u4E86\u706B\u7BAD\u5175\u4E0E\u7CBE\u82F1\u536B\u961F\uFF0C\u5355\u9760\u76FE\u536B\u786C\u9876\u4F1A\u88AB\u9010\u4E2A\u70B9\u6389\u3002",
-        "\u65B0\u914D\u53D1\u7684\u72D9\u51FB\u624B\u4F1A\u4F18\u5148\u9501\u5B9A\u9AD8\u5A01\u80C1\u76EE\u6807\uFF0C\u6218\u5730\u7EF4\u4FEE\u80FD\u8BA9\u524D\u6392\u6491\u5F97\u66F4\u4E45\u3002"
+        "\u65B0\u914D\u53D1\u7684\u65E0\u4EBA\u673A\u8702\u7FA4\u4E0E\u7535\u5B50\u6218\u8F66\u5DF2\u62B5\u8FBE\uFF1A\u524D\u8005\u8DE8\u901A\u9053\u70B9\u6740\u6F0F\u7F51\u4E4B\u9C7C\uFF0C\u540E\u8005\u80FD\u8BA9\u706B\u7BAD\u5175\u4E0E\u7206\u7834\u5175\u54D1\u706B\u3002"
       ],
       intel: [
         { enemy: "rider", note: "\u6210\u961F\u51B2\u950B\uFF0C\u7528\u6DB2\u6C2E\u4E0E\u55B7\u706B\u5175\u6784\u7B51\u51CF\u901F\u706B\u5899\u3002" },
@@ -972,7 +1116,7 @@
       crateMin: 8.2,
       crateMax: 11,
       waves: L2_WAVES,
-      rewards: ["\u89E3\u9501 \u8F68\u9053\u7535\u78C1\u70AE \xB7 EMP \u8109\u51B2", "\u5F00\u542F\u884C\u52A8\u300C\u6781\u5BD2\u8D27\u573A\u300D"],
+      rewards: ["\u89E3\u9501 \u4E3B\u6218\u5766\u514B \xB7 \u8F68\u9053\u7535\u78C1\u70AE \xB7 EMP \u8109\u51B2", "\u5F00\u542F\u884C\u52A8\u300C\u6781\u5BD2\u8D27\u573A\u300D"],
       accent: "#ff5aa8",
       objective: "\u51FB\u9000\u8D64\u874E\u6469\u6258\u5316\u7EB5\u961F\uFF0C\u5B88\u4F4F\u4E09\u53F7\u9AD8\u67B6\u6865\u3002"
     },
@@ -991,7 +1135,7 @@
       briefing: [
         "\u5317\u5883\u8D27\u573A\u7684\u8865\u7ED9\u5217\u8F66\u88AB\u98CE\u96EA\u56F0\u4F4F\uFF0C\u8D64\u874E\u4E3B\u529B\u6B63\u4ECE\u51B0\u539F\u65B9\u5411\u538B\u8FC7\u6765\u3002",
         "\u8FD9\u4E00\u6218\u654C\u4EBA\u4EE5\u91CD\u88C5\u5175\u3001\u7CBE\u82F1\u536B\u961F\u548C\u706B\u7BAD\u5175\u4E3A\u4E3B\uFF0C\u786C\u62FC\u706B\u529B\u4F1A\u5F88\u5FEB\u8017\u5C3D\u519B\u8D39\u3002",
-        "\u8F68\u9053\u7535\u78C1\u70AE\u80FD\u8D2F\u7A7F\u6574\u6761\u901A\u9053\uFF0CEMP \u5219\u80FD\u8BA9\u5168\u573A\u654C\u4EBA\u762B\u75EA 4.5 \u79D2\u3002"
+        "\u4E3B\u6218\u5766\u514B\u80FD\u7528\u590D\u5408\u88C5\u7532\u9876\u4F4F\u6B63\u9762\uFF0C\u8F68\u9053\u7535\u78C1\u70AE\u8D2F\u7A7F\u6574\u6761\u901A\u9053\uFF0CEMP \u5219\u80FD\u8BA9\u5168\u573A\u654C\u4EBA\u762B\u75EA 4.5 \u79D2\u3002"
       ],
       intel: [
         { enemy: "juggernaut", note: "\u6210\u7FA4\u51FA\u73B0\u3002EMP \u5B9A\u4F4F\u540E\u7528\u7535\u78C1\u70AE\u548C\u55B7\u706B\u5175\u96C6\u4E2D\u5904\u7406\u3002" },
@@ -1005,7 +1149,7 @@
       crateMin: 8,
       crateMax: 10.8,
       waves: L3_WAVES,
-      rewards: ["\u5F00\u542F\u884C\u52A8\u300C\u7194\u7089\u9632\u7EBF\u300D", "\u6700\u7EC8\u51B3\u6218\uFF1A\u5229\u7EF4\u5766"],
+      rewards: ["\u89E3\u9501 \u81EA\u884C\u706B\u70AE \xB7 \u5F00\u542F\u884C\u52A8\u300C\u7194\u7089\u9632\u7EBF\u300D", "\u6700\u7EC8\u51B3\u6218\uFF1A\u5229\u7EF4\u5766"],
       accent: "#74d8ff",
       objective: "\u62B5\u6297\u8D64\u874E\u91CD\u88C5\u96C6\u7FA4\uFF0C\u5B88\u4F4F\u6781\u5730\u8865\u7ED9\u8D27\u573A\u3002"
     },
@@ -1152,6 +1296,7 @@
       this.enemies = [];
       this.bullets = [];
       this.shells = [];
+      this.strikes = [];
       this.rockets = [];
       this.warnings = [];
       this.bombs = [];
@@ -1288,6 +1433,7 @@
       };
       if (type === "supply") u.timer = SUPPLY_PRODUCTION.firstDelay;
       if (type === "mine") u.armT = MINE.armTime;
+      if (type === "ew") u.timer = EW.firstDelay;
       this.units.push(u);
       this.stats.unitsDeployed++;
       this.stats.spent += def.cost;
@@ -1461,6 +1607,7 @@
         this.stats.time = this.time;
         return;
       }
+      this.updateStrikes(dt);
       this.updateBullets(dt);
       this.updateShells(dt);
       this.updateRockets(dt);
@@ -1658,6 +1805,21 @@
           case "railgun":
             this.updateRailgun(u, dt);
             break;
+          case "atgm":
+            this.updateAtgm(u, dt);
+            break;
+          case "drone":
+            this.updateDrone(u, dt);
+            break;
+          case "ew":
+            this.updateEw(u, dt);
+            break;
+          case "tank":
+            this.updateTank(u, dt);
+            break;
+          case "artillery":
+            this.updateArtillery(u, dt);
+            break;
         }
       }
     }
@@ -1800,9 +1962,11 @@
         x1: tgt.px,
         y1: tgt.py,
         t: 0,
+        delay: 0,
         dur: MORTAR.flightTime,
         damage: MORTAR.damage,
         radius: MORTAR.splashRadius,
+        kind: "mortar",
         dead: false,
         ownerUid: u.uid,
         ownerRow: u.row
@@ -1910,6 +2074,231 @@
       u.timer = RAILGUN.interval;
       this.emit("railCharge", { uid: u.uid, row: u.row, x: u.x + 8, y: centerY(u.row) - 26 });
     }
+    updateAtgm(u, dt) {
+      this.tickTimer(u, dt);
+      if (u.timer > 0) return;
+      let target = null;
+      let bestScore = -Infinity;
+      for (const e of this.enemies) {
+        if (e.dead || e.row !== u.row) continue;
+        if (e.x < u.x + 12) continue;
+        const score = (isArmored(e.type) ? 1e6 : 0) - e.x;
+        if (score > bestScore) {
+          bestScore = score;
+          target = e;
+        }
+      }
+      if (!target) return;
+      const c = enemyCenter(target);
+      const x0 = u.x + 30;
+      const y0 = centerY(u.row) - 26;
+      this.strikes.push({
+        sid: this.nextId++,
+        kind: "atgm",
+        ownerUid: u.uid,
+        ownerRow: u.row,
+        x0,
+        y0,
+        x1: c.x,
+        y1: c.y,
+        t: 0,
+        dur: ATGM.flightTime,
+        damage: ATGM.damage,
+        splash: ATGM.splash,
+        radius: ATGM.splashRadius,
+        armoredMult: ATGM.armoredMult,
+        targetEid: target.eid,
+        dead: false
+      });
+      u.timer = ATGM.interval;
+      u.recoil = 1.1;
+      u.muzzleT = 0.22;
+      this.emit("atgmLaunch", {
+        uid: u.uid,
+        row: u.row,
+        x: x0,
+        y: y0,
+        tx: c.x,
+        ty: c.y,
+        eid: target.eid,
+        enemy: target.type,
+        dur: ATGM.flightTime
+      });
+    }
+    updateDrone(u, dt) {
+      this.tickTimer(u, dt);
+      if (u.timer > 0) return;
+      const picks = this.enemies.filter((e) => !e.dead).sort((a, b) => a.x - b.x).slice(0, DRONE.count);
+      if (picks.length === 0) return;
+      const x0 = u.x + 18;
+      const y0 = centerY(u.row) - 52;
+      u.timer = DRONE.interval;
+      u.recoil = 0.4;
+      u.muzzleT = 0.1;
+      for (let i = 0; i < picks.length; i++) {
+        const target = picks[i];
+        const c = enemyCenter(target);
+        this.strikes.push({
+          sid: this.nextId++,
+          kind: "drone",
+          ownerUid: u.uid,
+          ownerRow: u.row,
+          x0,
+          y0,
+          x1: c.x,
+          y1: c.y,
+          t: 0,
+          dur: DRONE.flightTime,
+          damage: DRONE.damage,
+          splash: DRONE.splash,
+          radius: DRONE.splashRadius,
+          armoredMult: 1,
+          targetEid: target.eid,
+          dead: false
+        });
+        this.emit("droneLaunch", {
+          uid: u.uid,
+          row: u.row,
+          x: x0,
+          y: y0,
+          tx: c.x,
+          ty: c.y,
+          eid: target.eid,
+          enemy: target.type,
+          index: i,
+          dur: DRONE.flightTime
+        });
+      }
+    }
+    updateEw(u, dt) {
+      u.timer -= dt;
+      if (u.timer > 0) return;
+      let hit = 0;
+      const targets = this.enemies.slice();
+      for (const e of targets) {
+        if (e.dead) continue;
+        if (Math.abs(e.row - u.row) > EW.range) continue;
+        if (e.x < u.x - EW.jamAhead) continue;
+        if (e.type === "boss") {
+          this.damageEnemy(e, EW.bossPulseDamage, "ew");
+          if (!e.dead) e.stunUntil = Math.max(e.stunUntil, this.time + EW.bossPulseStun);
+        } else {
+          this.damageEnemy(e, EW.pulseDamage, "ew");
+          if (!e.dead) e.stunUntil = Math.max(e.stunUntil, this.time + EW.pulseStun);
+        }
+        hit++;
+        if (this.finishing) return;
+      }
+      if (hit > 0) {
+        u.timer = EW.pulseInterval;
+        u.muzzleT = 0.14;
+        this.emit("ewPulse", { uid: u.uid, row: u.row, x: u.x, y: centerY(u.row), hit });
+      }
+    }
+    /** Electronic-warfare vehicles jam enemies in their lane and the two adjacent lanes, ahead of the vehicle. */
+    isJammed(e) {
+      if (e.dead) return false;
+      for (const u of this.units) {
+        if (u.dead || u.type !== "ew") continue;
+        if (Math.abs(e.row - u.row) > EW.range) continue;
+        if (e.x >= u.x - EW.jamAhead) return true;
+      }
+      return false;
+    }
+    updateTank(u, dt) {
+      this.tickTimer(u, dt);
+      if (u.timer > 0) return;
+      const t = this.firstEnemyAhead(u.row, u.x + 12);
+      if (!t) return;
+      if (t.x - u.x > TANK.range) return;
+      const c = enemyCenter(t);
+      const muzzleX = u.x + 46;
+      const muzzleY = centerY(u.row) - 24;
+      u.timer = TANK.interval;
+      u.recoil = 1.5;
+      u.muzzleT = 0.14;
+      this.emit("tankFire", { uid: u.uid, row: u.row, x: muzzleX, y: muzzleY, tx: c.x, ty: c.y });
+      this.emit("explosion", { x: c.x, y: c.y, radius: TANK.splashRadius, kind: "tank", row: u.row, fromX: muzzleX, fromY: muzzleY });
+      this.damageEnemy(t, TANK.damage * (isArmored(t.type) ? TANK.armoredMult : 1), "tank", { heavy: true });
+      if (this.finishing) return;
+      const targets = this.enemies.slice();
+      for (const e of targets) {
+        if (e.dead || e === t) continue;
+        const ec = enemyCenter(e);
+        if (Math.hypot(ec.x - c.x, ec.y - c.y) <= TANK.splashRadius) {
+          this.damageEnemy(e, TANK.splash * (isArmored(e.type) ? TANK.armoredMult : 1), "tankSplash");
+        }
+      }
+    }
+    updateArtillery(u, dt) {
+      this.tickTimer(u, dt);
+      if (u.timer > 0) return;
+      const targets = this.findArtilleryTargets(ARTILLERY.salvo);
+      if (targets.length === 0) return;
+      u.timer = ARTILLERY.interval;
+      u.recoil = 1.5;
+      u.muzzleT = 0.16;
+      for (let i = 0; i < targets.length; i++) {
+        const p = targets[i];
+        this.shells.push({
+          sid: this.nextId++,
+          x0: u.x + 28,
+          y0: centerY(u.row) - 22,
+          x1: p.px,
+          y1: p.py,
+          t: 0,
+          delay: i * ARTILLERY.stagger,
+          dur: ARTILLERY.flightTime,
+          damage: ARTILLERY.damage,
+          radius: ARTILLERY.radius,
+          kind: "artillery",
+          dead: false,
+          ownerUid: u.uid,
+          ownerRow: u.row
+        });
+      }
+      this.emit("artilleryFire", {
+        uid: u.uid,
+        row: u.row,
+        x: u.x + 28,
+        y: centerY(u.row) - 24,
+        tx: targets[0].px,
+        ty: targets[0].py,
+        count: targets.length
+      });
+    }
+    /** Pick up to `count` lead-predicted impact points across all lanes, favouring dense enemy clusters. */
+    findArtilleryTargets(count) {
+      const flight = ARTILLERY.flightTime + ARTILLERY.stagger * (count - 1) * 0.5;
+      const all = [];
+      for (const e of this.enemies) {
+        if (e.dead) continue;
+        const c = enemyCenter(e);
+        all.push({ px: c.x - this.enemySpeed(e) * flight, py: c.y, score: 0 });
+      }
+      if (all.length === 0) return [];
+      const nodes = all.map((c) => ({
+        px: c.px,
+        py: c.py
+      }));
+      for (const c of all) {
+        let cluster = 0;
+        for (const n2 of nodes) {
+          if (Math.hypot(n2.px - c.px, n2.py - c.py) <= ARTILLERY.radius * 0.92) cluster++;
+        }
+        c.score = cluster * 100 - c.px * 0.01 + (c.px > 1560 ? -30 : 0);
+      }
+      all.sort((a, b) => b.score - a.score || a.px - b.px);
+      const picked = [];
+      for (const c of all) {
+        if (picked.length >= count) break;
+        if (picked.some((p) => Math.hypot(p.px - c.px, p.py - c.py) < ARTILLERY.minSep)) continue;
+        picked.push({ px: clamp(c.px, GRID_X + 46, GRID_RIGHT + 64), py: clamp(c.py, GRID_Y + 18, GRID_BOTTOM - 24) });
+      }
+      if (picked.length === 0) return [];
+      while (picked.length < count) picked.push({ ...picked[0] });
+      return picked;
+    }
     // ---------------------------------------------------------------- enemies
     enemySpeed(e) {
       let s2 = e.speed;
@@ -1974,7 +2363,7 @@
         }
         if (e.attackT > 0) e.attackT = Math.max(0, e.attackT - dt);
         if (e.shotT > 0) e.shotT = Math.max(0, e.shotT - dt);
-        if (e.specialT > 0) e.specialT = Math.max(0, e.specialT - dt);
+        if (e.specialT > 0 && !(e.type === "boss" && this.isJammed(e))) e.specialT = Math.max(0, e.specialT - dt);
         e.attacking = false;
         switch (e.type) {
           case "bomber":
@@ -2029,12 +2418,17 @@
         }
         return;
       }
-      e.fuseT -= dt;
+      if (!this.isJammed(e)) e.fuseT -= dt;
       if (e.fuseT <= 0) {
         this.explodeBomber(e);
       }
     }
     updateRpgEnemy(e, dt) {
+      if (this.isJammed(e)) {
+        e.targetUid = 0;
+        this.updateMelee(e, dt);
+        return;
+      }
       const blocker = this.firstBlocker(e);
       if (!blocker) {
         e.targetUid = 0;
@@ -2069,7 +2463,7 @@
       this.moveEnemy(e, blocker, dt, RPG_ENEMY.stopDistance);
     }
     updateBoss(e, dt) {
-      if (e.specialT <= 0) {
+      if (e.specialT <= 0 && !this.isJammed(e)) {
         const unitsAlive = this.units.reduce((n2, u) => n2 + (u.dead ? 0 : 1), 0);
         if (unitsAlive > 0) {
           this.bossSalvo(e);
@@ -2240,19 +2634,71 @@
         }
       }
     }
+    updateStrikes(dt) {
+      for (const s2 of this.strikes) {
+        if (s2.dead) continue;
+        s2.t += dt;
+        let target = null;
+        for (const e of this.enemies) {
+          if (!e.dead && e.eid === s2.targetEid) {
+            target = e;
+            break;
+          }
+        }
+        if (!target) {
+          let bestDist = 240;
+          for (const e of this.enemies) {
+            if (e.dead) continue;
+            const c = enemyCenter(e);
+            const d = Math.hypot(c.x - s2.x1, c.y - s2.y1) - (isArmored(e.type) ? 40 : 0);
+            if (d < bestDist) {
+              bestDist = d;
+              target = e;
+            }
+          }
+          if (target) s2.targetEid = target.eid;
+        }
+        if (target) {
+          const c = enemyCenter(target);
+          s2.x1 = c.x;
+          s2.y1 = c.y;
+        }
+        if (s2.t < s2.dur) continue;
+        s2.dead = true;
+        const x = s2.x1;
+        const y = s2.y1;
+        this.emit("explosion", { x, y, radius: s2.radius, kind: s2.kind, row: s2.ownerRow });
+        if (target) {
+          const mult = isArmored(target.type) ? s2.armoredMult : 1;
+          this.damageEnemy(target, s2.damage * mult, s2.kind, { heavy: true });
+        }
+        if (this.finishing) return;
+        const targets = this.enemies.slice();
+        for (const e of targets) {
+          if (e.dead || e === target) continue;
+          const c = enemyCenter(e);
+          if (Math.hypot(c.x - x, c.y - y) <= s2.radius) {
+            const mult = isArmored(e.type) ? s2.armoredMult : 1;
+            this.damageEnemy(e, s2.splash * mult, s2.kind + "Splash");
+          }
+        }
+        if (this.finishing) return;
+      }
+    }
     updateShells(dt) {
       for (const s2 of this.shells) {
         if (s2.dead) continue;
         s2.t += dt;
-        if (s2.t < s2.dur) continue;
+        if (s2.t < s2.delay + s2.dur) continue;
         s2.dead = true;
-        this.emit("explosion", { x: s2.x1, y: s2.y1, radius: s2.radius, kind: "mortar", row: s2.ownerRow });
+        const source = s2.kind === "artillery" ? "artillery" : "mortar";
+        this.emit("explosion", { x: s2.x1, y: s2.y1, radius: s2.radius, kind: s2.kind, row: s2.ownerRow });
         const targets = this.enemies.slice();
         for (const e of targets) {
           if (e.dead) continue;
           const c = enemyCenter(e);
           if (Math.hypot(c.x - s2.x1, c.y - s2.y1) <= s2.radius) {
-            this.damageEnemy(e, s2.damage, "mortar", { heavy: true });
+            this.damageEnemy(e, s2.damage, source, { heavy: true });
           }
         }
         if (this.finishing) return;
@@ -2409,8 +2855,9 @@
     damageUnit(u, amount, source) {
       if (u.dead || this.phase !== "playing") return;
       if (this.finishing) return;
-      const dmg = Math.max(0, amount);
+      let dmg = Math.max(0, amount);
       if (dmg <= 0) return;
+      if (u.type === "tank") dmg *= TANK.armorFactor;
       u.hp -= dmg;
       u.hitT = 0.18;
       if (u.hp <= 0) this.killUnit(u, source);
@@ -2429,6 +2876,7 @@
       if (this.enemies.some((e) => e.dead)) this.enemies = this.enemies.filter((e) => !e.dead);
       if (this.bullets.some((b) => b.dead)) this.bullets = this.bullets.filter((b) => !b.dead);
       if (this.shells.some((s2) => s2.dead)) this.shells = this.shells.filter((s2) => !s2.dead);
+      if (this.strikes.some((s2) => s2.dead)) this.strikes = this.strikes.filter((s2) => !s2.dead);
       if (this.rockets.some((r) => r.dead)) this.rockets = this.rockets.filter((r) => !r.dead);
       if (this.warnings.some((w) => w.dead)) this.warnings = this.warnings.filter((w) => !w.dead);
       if (this.bombs.some((b) => b.dead)) this.bombs = this.bombs.filter((b) => !b.dead);
@@ -2647,21 +3095,27 @@
   var RESULT_SECONDARY = { x: 718, y: 708, w: 228, h: 58 };
   var RESULT_TERTIARY = { x: 958, y: 708, w: 228, h: 58 };
   var TOP_PAUSE = { x: 1520, y: 10, w: 52, h: 44 };
-  var UNIT_CARD_W = 102;
-  var UNIT_CARD_H = 124;
-  var UNIT_CARD_Y = 767;
-  var UNIT_CARDS = UNIT_ORDER.map((unit, i) => ({
-    unit,
-    index: i,
-    rect: { x: 22 + i * (UNIT_CARD_W + 10), y: UNIT_CARD_Y, w: UNIT_CARD_W, h: UNIT_CARD_H },
-    hotkey: i === 9 ? "0" : String(i + 1)
-  }));
+  var UNIT_CARD_W = 133;
+  var UNIT_CARD_H = 70;
+  var UNIT_CARD_Y = 750;
+  var UNIT_GRID_COLS = 8;
+  var UNIT_HOTKEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "Z", "C", "V", "B", "N"];
+  var UNIT_CARDS = UNIT_ORDER.map((unit, i) => {
+    const col = i % UNIT_GRID_COLS;
+    const row = Math.floor(i / UNIT_GRID_COLS);
+    return {
+      unit,
+      index: i,
+      rect: { x: 20 + col * (UNIT_CARD_W + 6), y: UNIT_CARD_Y + row * 76, w: UNIT_CARD_W, h: UNIT_CARD_H },
+      hotkey: UNIT_HOTKEYS[i] ?? String(i + 1)
+    };
+  });
   var SUPPORT_ORDER2 = ["airstrike", "emp", "repair", "shovel"];
-  var SUPPORT_CARD_W = 94;
+  var SUPPORT_CARD_W = 212;
   var SUPPORT_CARDS = SUPPORT_ORDER2.map((support, i) => ({
     support,
     index: i,
-    rect: { x: 1158 + i * (SUPPORT_CARD_W + 10), y: UNIT_CARD_Y, w: SUPPORT_CARD_W, h: UNIT_CARD_H },
+    rect: { x: 1152 + i % 2 * (SUPPORT_CARD_W + 8), y: UNIT_CARD_Y + Math.floor(i / 2) * 76, w: SUPPORT_CARD_W, h: UNIT_CARD_H },
     hotkey: ["Q", "W", "E", "X"][i]
   }));
   var TOOLTIP_RECT = { x: 22, y: 596, w: 560, h: 156 };
@@ -3823,6 +4277,557 @@
       ctx.restore();
     }
   }
+  function drawAtgm(ctx, a, t) {
+    const rec = a.recoil ?? 0;
+    const fire = a.muzzle ?? 0;
+    const icon = !!a.icon;
+    box(ctx, -48, -44, 15, 24, 4, grad(ctx, -48, -44, -33, -20, "#5c6652", "#30382c"));
+    line(ctx, -42, -44, -46, -72, "#3a4538", 2.4);
+    fillCircle(ctx, -46, -73, 2.8, pulse(t, 4) > 0.4 || icon ? "#ffb347" : "#7a5a2a");
+    box(ctx, -46, -50, 25, 25, 7, grad(ctx, -46, -50, -21, -25, "#8f9a70", "#4c5740"));
+    box(ctx, -26, -45, 12, 9, 3, "#68735a");
+    fillCircle(ctx, -29, -58, 9.5, grad(ctx, -35, -66, -22, -50, "#b9a07a", "#7d6647"));
+    fillCircle(ctx, -21, -56, 3, "#e8b98a");
+    ctx.beginPath();
+    ctx.arc(-29, -59, 10.5, Math.PI, TAU);
+    ctx.closePath();
+    fs(ctx, grad(ctx, -38, -70, -20, -56, "#657555", "#35412d"));
+    fillRR(ctx, -38, -61, 20, 4, 2, "#2b3327");
+    fillRR(ctx, -21, -60, 5, 4, 1.5, "#ffb347");
+    box(ctx, -44, -27, 22, 15, 5, grad(ctx, -44, -27, -22, -12, "#616d57", "#343d31"));
+    box(ctx, -46, -14, 18, 11, 4, "#2a302a");
+    ctx.strokeStyle = "#38434a";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(-22, -34);
+    ctx.quadraticCurveTo(-8, -22, 4, -30);
+    ctx.stroke();
+    for (const [fx, fy] of [
+      [-30, 0],
+      [32, 0],
+      [6, 0]
+    ]) {
+      line(ctx, 2, -42, fx, fy, OUT, 7);
+      line(ctx, 2, -42, fx, fy, "#7d8a90", 3);
+      fillRR(ctx, fx - 7, fy - 4, 14, 5, 2, "#1b2228");
+    }
+    fillCircle(ctx, 2, -43, 12, grad(ctx, -10, -55, 14, -31, "#8d9ba1", "#3c484f"));
+    strokeCircle(ctx, 2, -43, 12, OUT, 2);
+    ctx.save();
+    ctx.translate(2 - rec * 6, -46 + rec * 2);
+    ctx.rotate(-0.4);
+    poly(ctx, [
+      [-48, -8],
+      [-29, -11],
+      [-29, 11],
+      [-48, 8]
+    ]);
+    fs(ctx, grad(ctx, -48, -10, -29, 10, "#4d5a46", "#232b22"));
+    fillRR(ctx, -45, -4, 8, 8, 2, "#1a211b");
+    box(ctx, -30, -12, 86, 24, 6, grad(ctx, -30, -12, 56, 12, "#9aa77c", "#4b583b"));
+    fillRR(ctx, -10, -12, 9, 24, 1, "#ffb347");
+    fillRR(ctx, 32, -12, 7, 24, 1, "#d98a2e");
+    fillRR(ctx, -2, -12, 3, 24, 1, "#2b3327");
+    for (let i = 0; i < 3; i++) fillRR(ctx, 14 + i * 5, 2, 3, 6, 1, "rgba(20,26,20,0.55)");
+    box(ctx, -12, -21, 28, 9, 3, grad(ctx, -12, -21, 16, -12, "#9ba8ae", "#3f4c54"));
+    fillRR(ctx, 10, -19, 6, 5, 1.5, pulse(t, 5) > 0.3 || icon ? "#9df6ff" : "#3c7f8f");
+    line(ctx, -20, -16, -14, -21, "#2a3338", 2);
+    box(ctx, 54, -13, 9, 26, 3, grad(ctx, 54, -13, 63, 13, "#8b979d", "#39454c"));
+    line(ctx, 20, -11, 20, 11, "rgba(20,26,20,0.5)", 1.6);
+    box(ctx, 62, -5.5, 28, 11, 3, grad(ctx, 62, -6, 90, 6, "#e6ebee", "#8d9aa2"));
+    fillRR(ctx, 75, -5.5, 6, 11, 1, "#ff8a3c");
+    poly(ctx, [
+      [88, -5.5],
+      [98, 0],
+      [88, 5.5]
+    ]);
+    fs(ctx, grad(ctx, 88, -5, 98, 5, "#ffcf5c", "#ff6a3a"));
+    fillCircle(ctx, 95, 0, 2.2, icon || fire > 0 ? "#fff3c4" : "#ffb347");
+    poly(ctx, [
+      [64, -5.5],
+      [58, -12],
+      [68, -9]
+    ]);
+    fs(ctx, "#5e6a70", OUT, 1.5);
+    poly(ctx, [
+      [64, 5.5],
+      [58, 12],
+      [68, 9]
+    ]);
+    fs(ctx, "#5e6a70", OUT, 1.5);
+    if (fire > 0.05) {
+      muzzleFlash(ctx, 100, 0, 0.62 + fire * 0.5, "#ffb347", "#fff1c4");
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const g = ctx.createRadialGradient(30, 0, 0, 30, 0, 76);
+      g.addColorStop(0, `rgba(255,170,80,${0.35 * fire})`);
+      g.addColorStop(1, "rgba(255,170,80,0)");
+      fillCircle(ctx, 30, 0, 76, g);
+      ctx.restore();
+    }
+    ctx.restore();
+    ctx.save();
+    ctx.globalAlpha = 0.45 + 0.35 * pulse(t, 3);
+    ctx.strokeStyle = "#ffb347";
+    ctx.lineWidth = 2;
+    const bx = 76;
+    const by = -92;
+    ctx.beginPath();
+    ctx.moveTo(bx - 5, by + 6);
+    ctx.lineTo(bx - 5, by);
+    ctx.lineTo(bx + 1, by);
+    ctx.moveTo(bx + 9, by);
+    ctx.lineTo(bx + 15, by);
+    ctx.lineTo(bx + 15, by + 6);
+    ctx.stroke();
+    ctx.restore();
+  }
+  function miniDrone(ctx, x, y, s2, t, seed, icon) {
+    ctx.save();
+    ctx.translate(x, y + Math.sin(t * 3.1 + seed * 1.9) * 2.6);
+    ctx.scale(s2, s2);
+    ctx.rotate(Math.sin(t * 2.3 + seed) * 0.06);
+    for (const [ax, ay] of [
+      [-17, -10],
+      [16, -11]
+    ]) {
+      line(ctx, 0, 0, ax, ay, OUT, 5);
+      line(ctx, 0, 0, ax, ay, "#75858f", 2);
+    }
+    for (const [rx, ry, rr2] of [
+      [-17, -11, 13],
+      [16, -12, 12]
+    ]) {
+      ctx.save();
+      ctx.globalAlpha = 0.32 + 0.14 * pulse(t * 6 + seed * 3, 2);
+      fillCircle(ctx, rx, ry, rr2, "#b8d4de");
+      ctx.restore();
+      strokeCircle(ctx, rx, ry, rr2, "rgba(210,236,245,0.55)", 1.4);
+      ctx.save();
+      ctx.translate(rx, ry);
+      ctx.rotate(t * 34 + seed * 2.1);
+      line(ctx, -rr2 + 2, 0, rr2 - 2, 0, "rgba(15,22,29,0.6)", 2.2);
+      ctx.restore();
+      fillCircle(ctx, rx, ry, 2.2, "#26323a");
+    }
+    box(ctx, -14, -7, 28, 14, 6, grad(ctx, -14, -7, 14, 7, "#9eafb8", "#414f59"));
+    fillRR(ctx, -9, -3, 9, 4, 1.5, "#252f37");
+    fillCircle(ctx, 9, 8, 4.6, "#1b242b");
+    strokeCircle(ctx, 9, 8, 4.6, OUT, 1.5);
+    fillCircle(ctx, 10, 8, 2, icon || pulse(t, 6 + seed) > 0.2 ? "#8ce99a" : "#3d7255");
+    box(ctx, 13, -4, 7, 8, 2, "#ff8a3c");
+    fillCircle(ctx, 19, 0, 2, "#ffe1a6");
+    fillCircle(ctx, -14, -5, 2, pulse(t * 3 + seed, 6) > 0.5 ? "#ff5746" : "#6b2a25");
+    ctx.restore();
+  }
+  function drawDrone(ctx, a, t) {
+    const rec = a.recoil ?? 0;
+    const icon = !!a.icon;
+    box(ctx, -54, -42, 14, 24, 4, grad(ctx, -54, -42, -40, -18, "#4f6257", "#28352e"));
+    line(ctx, -50, -42, -56, -74, "#3b4a42", 2.2);
+    fillCircle(ctx, -56, -75, 2.6, pulse(t, 4) > 0.35 || icon ? "#8ce99a" : "#3f6e58");
+    box(ctx, -48, -50, 25, 25, 7, grad(ctx, -48, -50, -23, -25, "#8a9c82", "#4b5b48"));
+    box(ctx, -26, -45, 13, 10, 3, "#5d6e5f");
+    fillCircle(ctx, -32, -58, 9.5, grad(ctx, -38, -66, -25, -50, "#b9a07a", "#7d6647"));
+    fillCircle(ctx, -23, -56, 3, "#e8b98a");
+    ctx.beginPath();
+    ctx.arc(-32, -59, 10.5, Math.PI, TAU);
+    ctx.closePath();
+    fs(ctx, grad(ctx, -42, -70, -22, -56, "#5d7263", "#2f4036"));
+    fillRR(ctx, -41, -61, 20, 4, 2, "#24312b");
+    fillRR(ctx, -29, -59, 9, 4, 2, pulse(t, 3) > 0.2 || icon ? "#8ce99a" : "#4d8f70");
+    ctx.save();
+    ctx.translate(-20, -49);
+    ctx.rotate(-0.18);
+    box(ctx, -4, -8, 20, 14, 3, "#27323a");
+    fillRR(ctx, -1, -5, 14, 8, 1.5, icon ? "#8ce99a" : pulse(t, 2.4) > 0.3 ? "#62d9a0" : "#2f7a62");
+    for (let i = 0; i < 2; i++) fillRR(ctx, 2 + i * 5, -3.5, 3, 2, 0.6, "rgba(8,20,16,0.65)");
+    ctx.restore();
+    box(ctx, -46, -27, 22, 15, 5, grad(ctx, -46, -27, -24, -12, "#5c6e61", "#314037"));
+    box(ctx, -48, -14, 18, 11, 4, "#242d29");
+    ctx.save();
+    ctx.setLineDash([3, 5]);
+    ctx.lineDashOffset = -t * 26;
+    ctx.strokeStyle = "rgba(140,233,154,0.4)";
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(-54, -72);
+    ctx.lineTo(0, -70);
+    ctx.moveTo(-54, -72);
+    ctx.lineTo(42, -88);
+    ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.translate(0, -rec * 2);
+    box(ctx, -24, -26, 80, 26, 6, grad(ctx, -24, -26, 56, 0, "#55665a", "#252e28"));
+    fillRR(ctx, -24, -8, 80, 6, 2, "#1d2420");
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(-16, -22, 62, 5);
+    ctx.clip();
+    ctx.fillStyle = "#8ce99a";
+    for (let i = 0; i < 12; i++) {
+      ctx.beginPath();
+      ctx.moveTo(-20 + i * 10, -17);
+      ctx.lineTo(-16 + i * 10, -22);
+      ctx.lineTo(-12 + i * 10, -22);
+      ctx.lineTo(-16 + i * 10, -17);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+    poly(ctx, [
+      [-24, -26],
+      [-40, -42],
+      [-34, -48],
+      [-16, -28]
+    ]);
+    fs(ctx, grad(ctx, -40, -48, -16, -26, "#6e8174", "#38473d"));
+    poly(ctx, [
+      [56, -26],
+      [70, -40],
+      [64, -46],
+      [48, -28]
+    ]);
+    fs(ctx, grad(ctx, 70, -46, 48, -26, "#6e8174", "#38473d"));
+    for (let i = 0; i < 2; i++) {
+      fillRR(ctx, -10 + i * 34, -31, 22, 5, 2, "#313d36");
+      fillRR(ctx, -6 + i * 34, -32, 14, 2.5, 1.2, pulse(t * 2 + i, 3) > 0.25 || icon ? "#8ce99a" : "#3f6e58");
+    }
+    line(ctx, 50, -26, 58, -58, "#4c5f53", 2.4);
+    fillCircle(ctx, 58, -59, 2.8, pulse(t * 3, 5) > 0.3 || icon ? "#8ce99a" : "#3f6e58");
+    ctx.restore();
+    miniDrone(ctx, 2, -68, 0.78, t, 0.3, icon);
+    miniDrone(ctx, 42, -86, 0.92, t, 1.7, icon);
+  }
+  function drawEw(ctx, a, t) {
+    const icon = !!a.icon;
+    for (const wx of [-38, -14, 12, 36]) {
+      fillCircle(ctx, wx, -12, 12, grad(ctx, wx - 8, -24, wx + 8, 0, "#33404b", "#12181e"));
+      strokeCircle(ctx, wx, -12, 12, "#070b0f", 2.2);
+      strokeCircle(ctx, wx, -12, 7, "#5f7788", 2.4);
+      fillCircle(ctx, wx, -12, 2.8, "#b5c8d6");
+      ctx.save();
+      ctx.translate(wx, -12);
+      ctx.rotate(t * 2.4);
+      line(ctx, -6, 0, 6, 0, "rgba(170,195,210,0.6)", 1.8);
+      ctx.restore();
+    }
+    poly(ctx, [
+      [-52, -26],
+      [-48, -42],
+      [46, -42],
+      [58, -32],
+      [58, -24],
+      [-52, -24]
+    ]);
+    fs(ctx, grad(ctx, -52, -42, 58, -22, "#5b6d86", "#232c3a"));
+    fillRR(ctx, -50, -29, 104, 6, 2, "#181f29");
+    poly(ctx, [
+      [14, -42],
+      [22, -64],
+      [46, -62],
+      [56, -46],
+      [56, -42]
+    ]);
+    fs(ctx, grad(ctx, 14, -64, 56, -40, "#7086a6", "#2b3649"));
+    poly(ctx, [
+      [21, -60],
+      [40, -59],
+      [44, -49],
+      [17, -49]
+    ]);
+    fs(ctx, grad(ctx, 18, -61, 43, -48, "#bff2ff", "#3d8fb2"), OUT, 1.6);
+    line(ctx, 30, -60, 32, -49, "rgba(15,23,29,0.55)", 1.6);
+    fillRR(ctx, 48, -55, 8, 4, 1.5, "#74a8ff");
+    fillRR(ctx, 48, -47, 7, 4, 1.5, icon || pulse(t, 4) > 0.4 ? "#fff1c4" : "#c9b07a");
+    box(ctx, -52, -68, 60, 28, 5, grad(ctx, -52, -68, 8, -40, "#4f617a", "#232d3d"));
+    for (let i = 0; i < 4; i++) fillRR(ctx, -47 + i * 13, -64, 8, 6, 2, "#1a2432");
+    const coreGlow = 0.55 + 0.45 * pulse(t * 2.6, 1.4);
+    fillRR(ctx, -46, -52, 46, 5, 2.5, "#1a2740");
+    fillRR(ctx, -44, -51, 42 * coreGlow, 3, 1.5, "#74a8ff");
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const g = ctx.createRadialGradient(-22, -50, 0, -22, -50, 30);
+    g.addColorStop(0, `rgba(116,168,255,${0.32 * coreGlow})`);
+    g.addColorStop(1, "rgba(116,168,255,0)");
+    fillCircle(ctx, -22, -50, 30, g);
+    ctx.restore();
+    box(ctx, -10, -42, 20, 14, 3, grad(ctx, -10, -42, 10, -28, "#6d8199", "#313e52"));
+    for (let i = 0; i < 3; i++) line(ctx, -6 + i * 6, -41, -6 + i * 6, -30, "rgba(15,23,29,0.6)", 1.6);
+    line(ctx, -26, -68, -30, -90, OUT, 5);
+    line(ctx, -26, -68, -30, -90, "#8ea4bf", 2.2);
+    line(ctx, -28, -78, -18, -76, "#6e86a3", 1.8);
+    line(ctx, -29, -84, -40, -80, "#6e86a3", 1.8);
+    ctx.save();
+    ctx.translate(-44, -84);
+    ctx.rotate(-0.28 + Math.sin(t * 1.2) * 0.12);
+    ctx.scale(1, 0.42);
+    fillCircle(ctx, 0, 0, 15, grad(ctx, -15, -15, 15, 15, "#b6d2ec", "#41607e"));
+    strokeCircle(ctx, 0, 0, 15, OUT, 2.6);
+    ctx.restore();
+    line(ctx, -44, -84, -34, -80, OUT, 3.4);
+    fillCircle(ctx, -44, -84, 3.2, icon || pulse(t, 5) > 0.2 ? "#cfe8ff" : "#5f86ab");
+    line(ctx, -48, -68, -54, -92, "#3a4a5e", 2);
+    fillCircle(ctx, -54, -92, 2.2, pulse(t, 6) > 0.5 ? "#74a8ff" : "#3d5f86");
+    const cyc = t * 0.9 % 1;
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.lineWidth = 2.4;
+    for (let k = 0; k < 2; k++) {
+      const kk = (cyc + k * 0.5) % 1;
+      const r = 20 + kk * 34;
+      const alpha = (1 - kk) * 0.7;
+      ctx.strokeStyle = `rgba(126,182,255,${alpha})`;
+      ctx.beginPath();
+      ctx.arc(-44, -84, r, -0.95, 0.15);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(-44, -84, r, Math.PI - 0.15, Math.PI + 0.95);
+      ctx.stroke();
+    }
+    ctx.restore();
+    line(ctx, -18, -68, -16, -76, OUT, 4);
+    line(ctx, -18, -68, -16, -76, "#8ea4bf", 2);
+    fillRR(ctx, -50, -36, 24, 4, 1.5, "#74a8ff");
+    for (let i = 0; i < 3; i++) fillRR(ctx, -47 + i * 7, -36, 3, 4, 1, "rgba(13,22,33,0.5)");
+    if (icon || pulse(t * 1.3, 1.2) > 0.55) {
+      ctx.save();
+      ctx.globalAlpha = 0.35;
+      strokeCircle(ctx, -4, -44, 48 + pulse(t * 1.3, 1.2) * 6, "rgba(116,168,255,0.45)", 1.4);
+      ctx.restore();
+    }
+  }
+  function drawTank(ctx, a, t) {
+    const rec = a.recoil ?? 0;
+    const fire = a.muzzle ?? 0;
+    const icon = !!a.icon;
+    fillRR(ctx, -60, -31, 118, 31, 14, grad(ctx, -60, -31, 58, 0, "#2a3329", "#111711"));
+    strokeRR(ctx, -60, -31, 118, 31, 14, OUT, 2.2);
+    for (let i = 0; i < 6; i++) {
+      const wx = -44 + i * 17;
+      fillCircle(ctx, wx, -13, 10, "#161d17");
+      strokeCircle(ctx, wx, -13, 10, "#38443a", 2);
+      fillCircle(ctx, wx, -13, 4.2, "#75856e");
+      strokeCircle(ctx, wx, -13, 4.2, "#151b15", 1.6);
+    }
+    fillRR(ctx, -57, -6, 112, 5, 2, "#0d120e");
+    for (let i = 0; i < 14; i++) fillRR(ctx, -54 + i * 8, -3, 4, 3, 1, "#4a5748");
+    poly(ctx, [
+      [-58, -40],
+      [56, -40],
+      [60, -33],
+      [54, -30],
+      [-56, -30],
+      [-60, -33]
+    ]);
+    fs(ctx, grad(ctx, -58, -40, 60, -30, "#a3b085", "#556247"));
+    for (let i = 0; i < 7; i++) line(ctx, -50 + i * 16, -39, -50 + i * 16, -31, "rgba(18,25,18,0.55)", 1.8);
+    fillRR(ctx, -48, -39, 22, 7, 2, "#2d3a27");
+    fillRR(ctx, -46, -37, 6, 3, 1, "#c5d18a");
+    fillRR(ctx, -38, -37, 4, 3, 1, "#ff8a3c");
+    fillRR(ctx, -32, -37, 4, 3, 1, "#c5d18a");
+    poly(ctx, [
+      [-56, -38],
+      [-46, -58],
+      [20, -60],
+      [34, -58],
+      [54, -48],
+      [62, -42],
+      [60, -36],
+      [-56, -36]
+    ]);
+    fs(ctx, grad(ctx, -56, -60, 62, -34, "#a9b88a", "#526044"));
+    poly(ctx, [
+      [-44, -57],
+      [30, -58],
+      [18, -50],
+      [-40, -50]
+    ]);
+    fs(ctx, grad(ctx, -44, -58, 30, -50, "#c2cf9d", "#7b8b63"), OUT, 1.6);
+    for (let i = 0; i < 4; i++) {
+      box(ctx, -40 + i * 14, -56, 12, 7, 1.5, grad(ctx, -40 + i * 14, -56, -28 + i * 14, -49, "#87976f", "#46533c"), OUT, 1.4);
+    }
+    poly(ctx, [
+      [34, -58],
+      [54, -48],
+      [62, -42],
+      [42, -42]
+    ]);
+    fs(ctx, grad(ctx, 34, -58, 62, -40, "#889a72", "#3b4834"), OUT, 1.8);
+    fillRR(ctx, 50, -46, 7, 4, 1.5, icon || pulse(t, 4) > 0.4 ? "#fff1c4" : "#c7b07c");
+    box(ctx, -61, -52, 12, 12, 3, grad(ctx, -61, -52, -49, -40, "#6d7c60", "#364232"));
+    line(ctx, -57, -52, -57, -42, "rgba(15,22,16,0.5)", 1.6);
+    for (let i = 0; i < 3; i++) {
+      ctx.save();
+      ctx.translate(34 + i * 7, -61);
+      ctx.rotate(-0.5);
+      box(ctx, -3, -5, 6, 11, 2, "#3b4738", OUT, 1.4);
+      ctx.restore();
+    }
+    poly(ctx, [
+      [-28, -58],
+      [-22, -76],
+      [12, -80],
+      [28, -74],
+      [38, -64],
+      [32, -58]
+    ]);
+    fs(ctx, grad(ctx, -28, -80, 38, -56, "#b3c291", "#4f5d42"));
+    poly(ctx, [
+      [14, -79],
+      [34, -72],
+      [42, -64],
+      [24, -62]
+    ]);
+    fs(ctx, grad(ctx, 14, -79, 42, -62, "#96a87f", "#49573d"), OUT, 1.8);
+    for (let i = 0; i < 3; i++) {
+      box(ctx, -16 + i * 11, -75, 9, 6, 1.4, grad(ctx, -16 + i * 11, -75, -7 + i * 11, -69, "#8fa078", "#47543e"), OUT, 1.3);
+    }
+    fillRR(ctx, -24, -66, 15, 8, 2, "#2c3827");
+    fillRR(ctx, -21, -64, 6, 4, 1, "#c5d18a");
+    fillRR(ctx, -13, -64, 3, 4, 1, "#ff8a3c");
+    box(ctx, -8, -90, 21, 12, 4, grad(ctx, -8, -90, 13, -78, "#96a67f", "#46533c"));
+    fillRR(ctx, -4, -86, 11, 4, 1.5, "#22301f");
+    fillCircle(ctx, 3, -82, 3, icon || pulse(t, 3) > 0.35 ? "#ffb347" : "#7c5e2c");
+    line(ctx, 8, -86, 34, -86, OUT, 4);
+    line(ctx, 8, -86, 34, -86, "#8a979c", 1.8);
+    box(ctx, 32, -90, 4, 8, 1.4, "#2a3236", OUT, 1.5);
+    line(ctx, -20, -76, -28, -95, "#303d2e", 2);
+    fillCircle(ctx, -28, -95, 2, "#c5d18a");
+    ctx.save();
+    ctx.translate(-rec * 9, 0);
+    box(ctx, 24, -72, 18, 16, 4, grad(ctx, 24, -72, 42, -56, "#8a9a74", "#3a4734"));
+    fillRR(ctx, 28, -69, 5, 10, 1.5, "#2a3628");
+    box(ctx, 42, -68, 54, 8, 2.4, grad(ctx, 42, -68, 96, -60, "#c2cbd0", "#56636b"));
+    box(ctx, 58, -71, 18, 14, 4, grad(ctx, 58, -71, 76, -57, "#aab5bc", "#4a575f"), OUT, 1.8);
+    box(ctx, 92, -72, 12, 16, 2.5, grad(ctx, 92, -72, 104, -56, "#aeb9c0", "#3f4c54"), OUT, 1.8);
+    fillRR(ctx, 94, -66, 4, 4, 1, "#141b20");
+    fillRR(ctx, 98, -66, 4, 4, 1, "#141b20");
+    if (fire > 0.05) {
+      muzzleFlash(ctx, 105, -64, 1.05 + fire * 0.7, "#ffb347", "#fff3cb");
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const g = ctx.createRadialGradient(100, -64, 0, 100, -64, 58);
+      g.addColorStop(0, `rgba(255,190,96,${0.4 * fire})`);
+      g.addColorStop(1, "rgba(255,150,60,0)");
+      fillCircle(ctx, 100, -64, 58, g);
+      ctx.restore();
+    }
+    ctx.restore();
+    fillRR(ctx, 41, -59, 22, 4, 2, "rgba(255,220,150,0.35)");
+  }
+  function drawArtillery(ctx, a, t) {
+    const rec = a.recoil ?? 0;
+    const fire = a.muzzle ?? 0;
+    const icon = !!a.icon;
+    poly(ctx, [
+      [-68, 0],
+      [-56, -4],
+      [-48, -32],
+      [-56, -34],
+      [-62, -12]
+    ]);
+    fs(ctx, grad(ctx, -68, 0, -48, -34, "#8e9a80", "#3d4836"));
+    line(ctx, -58, -28, -50, -8, "#cdd6b4", 2.2);
+    for (const wx of [-34, -10, 14]) {
+      fillCircle(ctx, wx, -11, 12, grad(ctx, wx - 9, -23, wx + 9, 1, "#3c463c", "#131a14"));
+      strokeCircle(ctx, wx, -11, 12, "#070b08", 2.2);
+      strokeCircle(ctx, wx, -11, 6.8, "#7f9076", 2.4);
+      fillCircle(ctx, wx, -11, 2.6, "#d5ddc0");
+      ctx.save();
+      ctx.translate(wx, -11);
+      ctx.rotate(t * 2.2 + wx * 0.1);
+      line(ctx, -5.5, 0, 5.5, 0, "rgba(200,212,180,0.5)", 1.6);
+      ctx.restore();
+    }
+    poly(ctx, [
+      [-54, -26],
+      [-48, -40],
+      [28, -40],
+      [40, -32],
+      [40, -24],
+      [-54, -24]
+    ]);
+    fs(ctx, grad(ctx, -54, -40, 40, -22, "#9fa985", "#4a5540"));
+    fillRR(ctx, -52, -28, 90, 5, 2, "#1d241d");
+    poly(ctx, [
+      [22, -40],
+      [32, -62],
+      [54, -58],
+      [64, -44],
+      [62, -38],
+      [22, -38]
+    ]);
+    fs(ctx, grad(ctx, 22, -62, 64, -36, "#b0bb93", "#566248"));
+    poly(ctx, [
+      [32, -59],
+      [49, -56],
+      [53, -47],
+      [28, -47]
+    ]);
+    fs(ctx, grad(ctx, 30, -60, 50, -46, "#c8f2ff", "#3f8ba5"), OUT, 1.6);
+    line(ctx, 41, -58, 42, -47, "rgba(15,22,18,0.5)", 1.6);
+    fillRR(ctx, 56, -46, 7, 4, 1.5, icon || pulse(t, 4) > 0.35 ? "#fff1c4" : "#c6b27c");
+    fillRR(ctx, 24, -44, 12, 4, 1.5, "#ff9c5a");
+    box(ctx, -50, -52, 28, 18, 3, grad(ctx, -50, -52, -22, -34, "#7d8a70", "#394433"));
+    for (let i = 0; i < 3; i++) {
+      const sx = -45 + i * 8;
+      box(ctx, sx, -62, 4.5, 11, 1.6, grad(ctx, sx, -62, sx + 4.5, -52, "#f0c986", "#a06a33"), OUT, 1.4);
+      fillCircle(ctx, sx + 2.2, -62, 2.6, "#ff9c5a");
+    }
+    box(ctx, -10, -58, 6, 18, 2, grad(ctx, -10, -58, -4, -40, "#586168", "#232a2f"));
+    fillCircle(ctx, -7, -58, 3, "#1b2226");
+    fillCircle(ctx, 2, -46, 13, grad(ctx, -10, -58, 14, -34, "#8b988a", "#3b463a"));
+    strokeCircle(ctx, 2, -46, 13, OUT, 2);
+    box(ctx, 34, -70, 12, 9, 2.5, grad(ctx, 34, -70, 46, -61, "#8b9986", "#3c493b"));
+    fillRR(ctx, 42, -68, 4, 4, 1.2, icon || pulse(t, 3) > 0.3 ? "#bff2ff" : "#3f7f92");
+    for (const jx of [-40, 20]) {
+      line(ctx, jx, -28, jx, -5, OUT, 5);
+      line(ctx, jx, -28, jx, -5, "#7f8c7d", 2.2);
+      fillRR(ctx, jx - 7, -6, 14, 5, 2, "#1a211c");
+    }
+    ctx.save();
+    ctx.translate(0 - rec * 8, -56 + rec * 2);
+    ctx.rotate(-0.22);
+    box(ctx, -26, -11, 24, 22, 4, grad(ctx, -26, -11, -2, 11, "#8e9a89", "#39443a"));
+    fillRR(ctx, -22, -7, 7, 14, 2, "#2a342c");
+    fillRR(ctx, -14, -9, 4, 18, 1.5, "#c9d2bb");
+    for (const cy of [-13, 8]) {
+      box(ctx, -4, cy, 48, 7, 3, grad(ctx, -4, cy, 44, cy + 7, "#b3bdb6", "#4c5858"), OUT, 1.6);
+      fillRR(ctx, 10, cy + 1.5, 10, 4, 1.5, "#6f7d80");
+    }
+    box(ctx, -2, -6, 98, 12, 3.5, grad(ctx, -2, -6, 96, 6, "#c9d2cc", "#5d6a6c"));
+    line(ctx, 32, -6, 32, 6, "rgba(20,25,25,0.45)", 1.6);
+    line(ctx, 66, -6, 66, 6, "rgba(20,25,25,0.45)", 1.6);
+    box(ctx, 96, -10, 16, 20, 3, grad(ctx, 96, -10, 112, 10, "#9da8a4", "#3f4b4c"), OUT, 2);
+    fillRR(ctx, 100, -5, 4, 10, 1.5, "#12191a");
+    fillRR(ctx, 106, -5, 4, 10, 1.5, "#12191a");
+    if (fire > 0.05) {
+      muzzleFlash(ctx, 112, 0, 1.15 + fire * 0.8, "#ff9c5a", "#fff0c2");
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const g = ctx.createRadialGradient(108, 0, 0, 108, 0, 64);
+      g.addColorStop(0, `rgba(255,170,92,${0.42 * fire})`);
+      g.addColorStop(1, "rgba(255,120,50,0)");
+      fillCircle(ctx, 108, 0, 64, g);
+      ctx.restore();
+    }
+    ctx.restore();
+    if (icon || pulse(t, 1.4) > 0.6) {
+      ctx.save();
+      ctx.globalAlpha = 0.3;
+      ctx.strokeStyle = "#ffb27a";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(78, -80);
+      ctx.quadraticCurveTo(86, -88, 96, -84);
+      ctx.moveTo(86, -76);
+      ctx.quadraticCurveTo(92, -81, 100, -78);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
   function drawUnitSprite(ctx, type, a, t) {
     const armed = a.armed ?? true;
     const art = { ...a, armed };
@@ -3857,6 +4862,21 @@
       case "railgun":
         drawRailgun(ctx, art, t);
         break;
+      case "atgm":
+        drawAtgm(ctx, art, t);
+        break;
+      case "drone":
+        drawDrone(ctx, art, t);
+        break;
+      case "ew":
+        drawEw(ctx, art, t);
+        break;
+      case "tank":
+        drawTank(ctx, art, t);
+        break;
+      case "artillery":
+        drawArtillery(ctx, art, t);
+        break;
     }
   }
   function drawUnitIcon(ctx, type, cx, cy, size, t = 0, alpha = 1) {
@@ -3879,7 +4899,7 @@
     ctx.translate(gx, gy + drop);
     ctx.save();
     ctx.globalAlpha = appear;
-    shadowBlob(ctx, u.type === "shield" ? 38 : 34, 8, 0, 0.34);
+    shadowBlob(ctx, u.type === "shield" || u.type === "tank" ? 42 : u.type === "railgun" || u.type === "artillery" ? 38 : 34, 8, 0, 0.34);
     ctx.restore();
     ctx.scale(sc, sc);
     ctx.globalAlpha = Math.min(1, appear * 1.6);
@@ -3925,7 +4945,7 @@
     }
     const frac = clamp2(u.hp / u.maxHp, 0, 1);
     if (frac < 0.999) {
-      const bw = u.type === "shield" ? 54 : 44;
+      const bw = u.type === "tank" ? 62 : u.type === "shield" || u.type === "artillery" || u.type === "railgun" ? 52 : 44;
       const bx = -bw / 2;
       const by = -94;
       fillRR(ctx, bx - 1.5, by - 1.5, bw + 3, 7, 3, "rgba(6,10,14,0.85)");
@@ -5072,6 +6092,7 @@
     const stunned = e.stunUntil > eng.time;
     const slowed = e.slowUntil > eng.time;
     const burning = e.burnUntil > eng.time && e.burnDps > 0;
+    const jammed = !stunned && typeof eng.isJammed === "function" && eng.isJammed(e);
     const appear = clamp2(e.age / 0.22, 0, 1);
     const lunge = e.attacking && !isBoss ? Math.sin(t * 15 + e.eid) * 3 : 0;
     ctx.save();
@@ -5134,6 +6155,42 @@
       }
     }
     if (burning) burnOverlay(ctx, e, t);
+    if (jammed) {
+      ctx.save();
+      ctx.globalCompositeOperation = "lighter";
+      const cx = isBoss ? -34 : 0;
+      const cy = isBoss ? -112 : top * 0.52;
+      ctx.lineCap = "round";
+      for (let bolt = 0; bolt < 2; bolt++) {
+        const seed = Math.floor(t * 15) * 3.1 + e.eid * 0.9 + bolt * 17;
+        ctx.strokeStyle = bolt === 0 ? "rgba(116,168,255,0.85)" : "rgba(224,240,255,0.78)";
+        ctx.lineWidth = bolt === 0 ? isBoss ? 2.8 : 2 : 1.1;
+        ctx.beginPath();
+        const steps = isBoss ? 11 : 8;
+        for (let i = 0; i <= steps; i++) {
+          const u = i / steps;
+          const px = cx + (isBoss ? 30 : 13) + (u - 0.5) * (isBoss ? 92 : 42) + Math.sin(t * 9 + i * 1.8 + bolt * 2.1) * (isBoss ? 10 : 5);
+          const py = cy + Math.sin(u * Math.PI) * (isBoss ? -44 : -22) + Math.sin(t * 13 + i * 2.7 + e.eid + bolt * 3) * (isBoss ? 8 : 4) + (Math.sin(seed + i * 5.1) - 0.5) * 10;
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+      const chipX = isBoss ? -36 : 0;
+      const chipY = isBoss ? top - 76 : top - (e.hp < e.maxHp ? 30 : 20);
+      fillRR(ctx, chipX - 23, chipY - 9, 46, 16, 4, "rgba(18,38,74,0.9)");
+      strokeRR(ctx, chipX - 23, chipY - 9, 46, 16, 4, "rgba(116,168,255,0.75)", 1);
+      fillCircle(ctx, chipX - 15, chipY - 1, 2.1, pulse(t, 9) > 0.5 ? "#9df6ff" : "#4a7fc0");
+      txt(ctx, isBoss ? "JAM \xB7 \u538B\u5236" : "JAM", chipX + (isBoss ? 5 : 3), chipY + 2.6, {
+        size: isBoss ? 10.5 : 10,
+        weight: 700,
+        font: FONT_TECH,
+        color: "#c4e2ff",
+        align: "center",
+        letterSpacing: 0.6
+      });
+    }
     if (e.type === "bomber" && e.fusing) {
       const frac = clamp2(e.fuseT / BOMBER.fuseTime, 0, 1);
       const cy = top - 26;
@@ -5858,12 +6915,12 @@
       void t;
     }
     drawDock(ctx, app, eng, t) {
-      const g = ctx.createLinearGradient(0, 752, 0, H);
+      const g = ctx.createLinearGradient(0, 742, 0, H);
       g.addColorStop(0, "rgba(5,9,13,0)");
-      g.addColorStop(0.18, "rgba(5,9,13,0.92)");
+      g.addColorStop(0.16, "rgba(5,9,13,0.92)");
       g.addColorStop(1, "rgba(3,6,10,0.99)");
       ctx.fillStyle = g;
-      ctx.fillRect(0, 752, W, H - 752);
+      ctx.fillRect(0, 742, W, H - 742);
       ctx.save();
       ctx.globalAlpha = 0.5;
       const lg = ctx.createLinearGradient(0, 0, W, 0);
@@ -5873,12 +6930,10 @@
       lg.addColorStop(0.92, "rgba(255,178,62,0.6)");
       lg.addColorStop(1, "rgba(255,178,62,0)");
       ctx.fillStyle = lg;
-      ctx.fillRect(0, 756, W, 1.5);
+      ctx.fillRect(0, 745, W, 1.5);
       ctx.restore();
-      txt(ctx, "\u90E8\u7F72\u5355\u4F4D", 24, 763, { size: 11, weight: 700, font: FONT_BODY, color: "rgba(170,195,218,0.0)" });
       ctx.fillStyle = "rgba(150,195,230,0.16)";
-      ctx.fillRect(1146, 774, 1, 110);
-      txt(ctx, "\u6218\u672F\u652F\u63F4", 1158, 763, { size: 11, weight: 700, font: FONT_BODY, color: "rgba(170,195,218,0.0)" });
+      ctx.fillRect(1138, 756, 1, 136);
       for (const lay of UNIT_CARDS) this.drawUnitCard(ctx, app, eng, lay, t);
       for (const lay of SUPPORT_CARDS) this.drawSupportCard(ctx, app, eng, lay, t);
     }
@@ -5897,110 +6952,128 @@
       const canUse = !locked && ready && afford;
       const selected = !!app.selectedUnit && app.selectedUnit === lay.unit && !locked;
       const targeting = app.targetingSupport !== null || app.shovelMode;
-      const lift = selected ? 7 : hover && !down ? 3 : down ? 1 : 0;
+      const lift = selected ? 4 : hover && !down ? 2 : down ? 1 : 0;
       const x = r.x;
       const y = r.y - lift;
       const w = r.w;
       const h = r.h;
-      const cx = x + w / 2;
+      const ix = x + 24;
+      const iy = y + 35;
+      const tx = x + 57;
       ctx.save();
       if (selected) {
         ctx.shadowColor = "rgba(255,178,62,0.75)";
-        ctx.shadowBlur = 24;
+        ctx.shadowBlur = 18;
       } else if (hover && !locked) {
         ctx.shadowColor = rgba(def.accent, 0.45);
-        ctx.shadowBlur = 16;
+        ctx.shadowBlur = 12;
       } else {
         ctx.shadowColor = "rgba(0,0,0,0.5)";
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 8;
       }
-      ctx.shadowOffsetY = selected ? 2 : 4;
-      fillRR(ctx, x, y, w, h, 10, "#0a1017");
+      ctx.shadowOffsetY = selected ? 2 : 3;
+      fillRR(ctx, x, y, w, h, 8, "#0a1017");
       ctx.restore();
       const bg = ctx.createLinearGradient(x, y, x, y + h);
-      bg.addColorStop(0, selected ? "#253549" : hover && !locked ? "#1e2d3e" : "#172431");
-      bg.addColorStop(0.55, selected ? "#142131" : "#0d1722");
+      bg.addColorStop(0, selected ? "#253549" : hover && !locked ? "#1c2b3c" : "#15212e");
+      bg.addColorStop(0.6, selected ? "#132030" : "#0d1722");
       bg.addColorStop(1, "#070c12");
-      fillRR(ctx, x, y, w, h, 10, bg);
-      const tg = ctx.createLinearGradient(x, y, x, y + 52);
-      tg.addColorStop(0, rgba(def.accent, selected ? 0.26 : locked ? 0.04 : 0.13));
+      fillRR(ctx, x, y, w, h, 8, bg);
+      const tg = ctx.createLinearGradient(x, y, x + 56, y + h);
+      tg.addColorStop(0, rgba(def.accent, selected ? 0.26 : locked ? 0.04 : 0.15));
       tg.addColorStop(1, rgba(def.accent, 0));
-      fillRR(ctx, x, y, w, 52, 10, tg);
+      fillRR(ctx, x, y, 56, h, 8, tg);
       if (selected) {
-        strokeRR(ctx, x, y, w, h, 10, "#ffc568", 2.6);
-        strokeRR(ctx, x + 2.5, y + 2.5, w - 5, h - 5, 8, "rgba(255,225,170,0.35)", 1);
+        strokeRR(ctx, x, y, w, h, 8, "#ffc568", 2.4);
+        strokeRR(ctx, x + 2, y + 2, w - 4, h - 4, 6, "rgba(255,225,170,0.32)", 1);
       } else if (hover && !locked) {
-        strokeRR(ctx, x, y, w, h, 10, rgba(def.accent, 0.85), 1.8);
+        strokeRR(ctx, x, y, w, h, 8, rgba(def.accent, 0.85), 1.6);
       } else {
-        strokeRR(ctx, x, y, w, h, 10, "rgba(150,195,230,0.16)", 1.2);
+        strokeRR(ctx, x, y, w, h, 8, "rgba(150,195,230,0.16)", 1.2);
       }
-      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = "rgba(255,255,255,0.1)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(x + 9, y + 1.5);
-      ctx.lineTo(x + w - 9, y + 1.5);
+      ctx.moveTo(x + 8, y + 1.5);
+      ctx.lineTo(x + w - 8, y + 1.5);
       ctx.stroke();
-      const iconAlpha = locked ? 0.28 : canUse ? 1 : 0.5;
-      drawUnitIconSafe(ctx, lay.unit, cx, y + 54, 62, hover || selected ? t * 1.8 : 0, iconAlpha);
+      const iconAlpha = locked ? 0.22 : canUse ? 1 : 0.5;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x + 2, y + 3, 52, h - 6);
+      ctx.clip();
+      drawUnitIconSafe(ctx, lay.unit, ix, iy, 42, hover || selected ? t * 1.8 : 0, iconAlpha);
+      ctx.restore();
       if (locked) {
-        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 9, "rgba(4,7,11,0.68)");
-        this.drawLock(ctx, cx, y + 42, 11, "rgba(190,210,228,0.75)");
-        txt(ctx, "\u672A\u89E3\u9501", cx, y + 80, { size: 15, weight: 400, font: FONT_DISPLAY, color: "rgba(205,220,235,0.85)", align: "center" });
-        txt(ctx, `\u901A\u5173 ${def.unlockLevel - 1} \u573A\u6218\u5F79`, cx, y + 102, { size: 12, weight: 500, font: FONT_BODY, color: "rgba(170,190,210,0.7)", align: "center" });
-      } else {
-        if (!ready) {
-          fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 9, `rgba(4,8,12,${0.25 + 0.45 * cdK})`);
-          const ey = y + 10 + (h - 20) * (1 - cdK);
-          ctx.fillStyle = "rgba(255,220,160,0.35)";
-          ctx.fillRect(x + 10, ey, w - 20, 1.5);
-        } else if (!afford) {
-          fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 9, "rgba(4,8,12,0.3)");
-        }
-        keyCap(ctx, x + 6, y + 6, 20, 18, lay.hotkey, selected);
-        const nameSize = def.name.length >= 4 ? 17 : 19;
-        txt(ctx, def.name, cx, y + 94, {
-          size: nameSize,
+        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 7, "rgba(4,7,11,0.5)");
+        this.drawLock(ctx, ix, iy - 1, 8, "rgba(190,210,228,0.75)");
+        txt(ctx, def.name, tx, y + 27, {
+          size: 14,
           weight: 400,
           font: FONT_DISPLAY,
-          color: locked ? "#7a8b9b" : selected ? "#fff5e2" : "#e8f0f7",
-          align: "center",
-          maxWidth: w - 12
+          color: "#70808f",
+          maxWidth: w - 61
         });
-        const costColor = afford ? "#ffd479" : "#ff8a7c";
-        txt(ctx, `$${def.cost}`, cx, y + 113, {
-          size: 16,
+        txt(ctx, "\u672A\u89E3\u9501", tx, y + 49, {
+          size: 12,
+          weight: 500,
+          font: FONT_BODY,
+          color: "rgba(150,170,190,0.7)"
+        });
+        return;
+      }
+      if (!ready) {
+        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 7, `rgba(4,8,12,${0.18 + 0.32 * cdK})`);
+      } else if (!afford) {
+        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 7, "rgba(4,8,12,0.3)");
+      }
+      keyCap(ctx, x + 5, y + 5, 19, 16, lay.hotkey, selected);
+      txt(ctx, def.name, tx, y + 27, {
+        size: 14,
+        weight: 400,
+        font: FONT_DISPLAY,
+        color: selected ? "#fff5e2" : "#e8f0f7",
+        maxWidth: w - 61
+      });
+      const costColor = afford ? "#ffd479" : "#ff8a7c";
+      txt(ctx, `$${def.cost}`, tx, y + 50, {
+        size: 15,
+        weight: 700,
+        font: FONT_TECH,
+        color: costColor
+      });
+      if (!ready) {
+        txt(ctx, `${cd.toFixed(1)}s`, x + w - 7, y + 50, {
+          size: 12,
           weight: 700,
           font: FONT_TECH,
-          color: locked ? "#63707c" : costColor,
-          align: "center"
+          color: "#ffcf7a",
+          align: "right"
         });
-        if (!ready) {
-          txt(ctx, `${cd.toFixed(1)}s`, cx, y + 50, {
-            size: 20,
-            weight: 700,
-            font: FONT_TECH,
-            color: "#ffffff",
-            align: "center",
-            stroke: "rgba(5,8,12,0.9)",
-            strokeWidth: 4
-          });
-        }
-        if (canUse) {
-          const ag = ctx.createLinearGradient(x, 0, x + w, 0);
-          ag.addColorStop(0, rgba(def.accent, 0.35));
-          ag.addColorStop(0.5, def.accent);
-          ag.addColorStop(1, rgba(def.accent, 0.35));
-          ctx.save();
-          rr(ctx, x + 8, y + h - 4, w - 16, 3, 1.5);
-          ctx.clip();
-          ctx.fillStyle = ag;
-          ctx.fillRect(x, y + h - 5, w, 6);
-          ctx.restore();
-        }
+        fillRR(ctx, x + 7, y + h - 6, w - 14, 3, 1.5, "rgba(255,255,255,0.08)");
+        fillRR(ctx, x + 7, y + h - 6, Math.max(3, (w - 14) * cdK), 3, 1.5, "rgba(255,178,62,0.85)");
       }
-      if (targeting && !selected && !locked) {
-        fillRR(ctx, x, y, w, h, 10, "rgba(4,8,12,0.35)");
+      if (canUse) {
+        const ag = ctx.createLinearGradient(x, 0, x + w, 0);
+        ag.addColorStop(0, rgba(def.accent, 0.25));
+        ag.addColorStop(0.5, def.accent);
+        ag.addColorStop(1, rgba(def.accent, 0.25));
+        ctx.save();
+        rr(ctx, x + 7, y + h - 4, w - 14, 2.5, 1.25);
+        ctx.clip();
+        ctx.fillStyle = ag;
+        ctx.fillRect(x, y + h - 5, w, 6);
+        ctx.restore();
       }
+      if (targeting && !selected) {
+        fillRR(ctx, x, y, w, h, 8, "rgba(4,8,12,0.35)");
+      }
+    }
+    supportHint(id) {
+      if (id === "airstrike") return "\u6307\u5B9A\u533A\u57DF \xB7 4 \u679A\u822A\u5F39";
+      if (id === "emp") return "\u5168\u573A\u762B\u75EA 4.5 \u79D2";
+      if (id === "repair") return "\u5168\u4F53\u4FEE\u590D 50%";
+      return "\u8FD4\u8FD8 50% \u519B\u8D39";
     }
     drawSupportCard(ctx, app, eng, lay, t) {
       const def = SUPPORT_DEFS[lay.support];
@@ -6018,111 +7091,125 @@
       const afford = isShovel || eng.funds >= def.cost;
       const canUse = !locked && ready && (isShovel || afford);
       const active = lay.support === "airstrike" && app.targetingSupport === "airstrike" || isShovel && app.shovelMode;
-      const lift = active ? 7 : hover && !down ? 3 : down ? 1 : 0;
+      const lift = active ? 4 : hover && !down ? 2 : down ? 1 : 0;
       const x = r.x;
       const y = r.y - lift;
       const w = r.w;
       const h = r.h;
-      const cx = x + w / 2;
+      const ix = x + 30;
+      const iy = y + 35;
+      const tx = x + 58;
       const col = def.accent;
       ctx.save();
       if (active) {
         ctx.shadowColor = rgba(col, 0.8);
-        ctx.shadowBlur = 24;
+        ctx.shadowBlur = 18;
       } else if (hover && !locked) {
         ctx.shadowColor = rgba(col, 0.4);
-        ctx.shadowBlur = 15;
+        ctx.shadowBlur = 12;
       } else {
         ctx.shadowColor = "rgba(0,0,0,0.5)";
-        ctx.shadowBlur = 10;
+        ctx.shadowBlur = 8;
       }
-      ctx.shadowOffsetY = active ? 2 : 4;
-      fillRR(ctx, x, y, w, h, 10, "#0a1017");
+      ctx.shadowOffsetY = active ? 2 : 3;
+      fillRR(ctx, x, y, w, h, 8, "#0a1017");
       ctx.restore();
       const bg = ctx.createLinearGradient(x, y, x, y + h);
-      bg.addColorStop(0, active ? "#243449" : hover && !locked ? "#1d2c3b" : "#152230");
-      bg.addColorStop(0.55, "#0c1621");
-      bg.addColorStop(1, "#060b11");
-      fillRR(ctx, x, y, w, h, 10, bg);
-      const tg = ctx.createLinearGradient(x, y, x, y + 52);
-      tg.addColorStop(0, rgba(col, active ? 0.24 : locked ? 0.03 : 0.1));
+      bg.addColorStop(0, active ? "#243449" : hover && !locked ? "#1c2b3c" : "#15212e");
+      bg.addColorStop(0.6, "#0d1722");
+      bg.addColorStop(1, "#070c12");
+      fillRR(ctx, x, y, w, h, 8, bg);
+      const tg = ctx.createLinearGradient(x, y, x + 66, y + h);
+      tg.addColorStop(0, rgba(col, active ? 0.26 : locked ? 0.03 : 0.14));
       tg.addColorStop(1, rgba(col, 0));
-      fillRR(ctx, x, y, w, 52, 10, tg);
+      fillRR(ctx, x, y, 66, h, 8, tg);
       if (active) {
         const pulse2 = 0.75 + 0.25 * Math.sin(t * 7);
-        strokeRR(ctx, x, y, w, h, 10, rgba(col, pulse2), 2.6);
-        strokeRR(ctx, x + 2.5, y + 2.5, w - 5, h - 5, 8, rgba(col, 0.32), 1);
+        strokeRR(ctx, x, y, w, h, 8, rgba(col, pulse2), 2.4);
+        strokeRR(ctx, x + 2, y + 2, w - 4, h - 4, 6, rgba(col, 0.32), 1);
       } else if (hover && !locked) {
-        strokeRR(ctx, x, y, w, h, 10, rgba(col, 0.85), 1.8);
+        strokeRR(ctx, x, y, w, h, 8, rgba(col, 0.85), 1.6);
       } else {
-        strokeRR(ctx, x, y, w, h, 10, "rgba(150,195,230,0.16)", 1.2);
+        strokeRR(ctx, x, y, w, h, 8, "rgba(150,195,230,0.16)", 1.2);
       }
-      ctx.strokeStyle = "rgba(255,255,255,0.12)";
+      ctx.strokeStyle = "rgba(255,255,255,0.1)";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(x + 9, y + 1.5);
-      ctx.lineTo(x + w - 9, y + 1.5);
+      ctx.moveTo(x + 8, y + 1.5);
+      ctx.lineTo(x + w - 8, y + 1.5);
       ctx.stroke();
-      drawSupportIcon(ctx, lay.support, cx, y + 44, 54, active || hover ? t * 2 : t * 0.6, locked ? 0.3 : canUse ? 1 : 0.55);
+      drawSupportIcon(ctx, lay.support, ix, iy, 48, active || hover ? t * 2 : t * 0.6, locked ? 0.28 : canUse ? 1 : 0.55);
       if (locked) {
-        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 9, "rgba(4,7,11,0.68)");
-        this.drawLock(ctx, cx, y + 42, 11, "rgba(190,210,228,0.75)");
-        txt(ctx, "\u672A\u89E3\u9501", cx, y + 80, { size: 15, weight: 400, font: FONT_DISPLAY, color: "rgba(205,220,235,0.85)", align: "center" });
-        txt(ctx, `\u901A\u5173 ${def.unlockLevel - 1} \u573A\u6218\u5F79`, cx, y + 102, { size: 12, weight: 500, font: FONT_BODY, color: "rgba(170,190,210,0.7)", align: "center" });
-      } else {
-        if (!ready) {
-          fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 9, `rgba(4,8,12,${0.25 + 0.45 * cdK})`);
-          const ey = y + 10 + (h - 20) * (1 - cdK);
-          ctx.fillStyle = "rgba(255,220,160,0.35)";
-          ctx.fillRect(x + 10, ey, w - 20, 1.5);
-        } else if (!afford) {
-          fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 9, "rgba(4,8,12,0.3)");
-        }
-        keyCap(ctx, x + 6, y + 6, 20, 18, lay.hotkey, active);
-        const name = def.name;
-        const nsize = name.length >= 6 ? 14 : name.length >= 5 ? 16 : 19;
-        txt(ctx, name, cx, y + 94, {
-          size: nsize,
+        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 7, "rgba(4,7,11,0.5)");
+        this.drawLock(ctx, ix, iy - 1, 8, "rgba(190,210,228,0.75)");
+        txt(ctx, def.name, tx, y + 27, {
+          size: 15,
           weight: 400,
           font: FONT_DISPLAY,
-          color: locked ? "#7a8b9b" : active ? "#fff5e2" : "#e8f0f7",
-          align: "center",
-          maxWidth: w - 8
+          color: "#70808f",
+          maxWidth: w - 64
         });
+        txt(ctx, `\u672A\u89E3\u9501 \xB7 \u901A\u5173 ${def.unlockLevel - 1} \u573A\u6218\u5F79`, tx, y + 49, {
+          size: 11,
+          weight: 500,
+          font: FONT_BODY,
+          color: "rgba(150,170,190,0.7)",
+          maxWidth: w - 64
+        });
+        return;
+      }
+      if (!ready) {
+        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 7, `rgba(4,8,12,${0.15 + 0.3 * cdK})`);
+      } else if (!afford) {
+        fillRR(ctx, x + 1, y + 1, w - 2, h - 2, 7, "rgba(4,8,12,0.3)");
+      }
+      keyCap(ctx, x + 5, y + 5, 19, 16, lay.hotkey, active);
+      const name = def.name;
+      txt(ctx, name, tx, y + 27, {
+        size: name.length >= 6 ? 14 : 16,
+        weight: 400,
+        font: FONT_DISPLAY,
+        color: active ? "#fff5e2" : "#e8f0f7",
+        maxWidth: w - 64
+      });
+      txt(ctx, this.supportHint(lay.support), tx, y + 49, {
+        size: 11,
+        weight: 500,
+        font: FONT_BODY,
+        color: "rgba(170,195,218,0.78)",
+        maxWidth: w - 110
+      });
+      if (ready) {
         const costStr = isShovel ? "\u514D\u8D39" : `$${def.cost}`;
-        txt(ctx, costStr, cx, y + 113, {
-          size: isShovel ? 15 : 16,
+        txt(ctx, costStr, x + w - 9, y + 50, {
+          size: isShovel ? 14 : 15,
           weight: 700,
           font: isShovel ? FONT_DISPLAY : FONT_TECH,
           color: isShovel ? "#8fe89a" : afford ? "#ffd479" : "#ff8a7c",
-          align: "center"
+          align: "right"
         });
-        if (!ready) {
-          txt(ctx, `${cd.toFixed(1)}s`, cx, y + 50, {
-            size: 20,
-            weight: 700,
-            font: FONT_TECH,
-            color: "#ffffff",
-            align: "center",
-            stroke: "rgba(5,8,12,0.9)",
-            strokeWidth: 4
-          });
-        }
-        if (canUse) {
-          const ag = ctx.createLinearGradient(x, 0, x + w, 0);
-          ag.addColorStop(0, rgba(col, 0.3));
-          ag.addColorStop(0.5, col);
-          ag.addColorStop(1, rgba(col, 0.3));
-          ctx.save();
-          rr(ctx, x + 8, y + h - 4, w - 16, 3, 1.5);
-          ctx.clip();
-          ctx.fillStyle = ag;
-          ctx.fillRect(x, y + h - 5, w, 6);
-          ctx.restore();
-        }
+      } else {
+        txt(ctx, `${cd.toFixed(1)}s`, x + w - 9, y + 50, {
+          size: 12,
+          weight: 700,
+          font: FONT_TECH,
+          color: "#ffcf7a",
+          align: "right"
+        });
+        fillRR(ctx, x + 7, y + h - 6, w - 14, 3, 1.5, "rgba(255,255,255,0.08)");
+        fillRR(ctx, x + 7, y + h - 6, Math.max(3, (w - 14) * cdK), 3, 1.5, rgba(col, 0.85));
       }
-      if (isShovel) {
-        txt(ctx, "\u8FD4 50%", cx, y + 60, { size: 10, weight: 700, font: FONT_BODY, color: "rgba(143,232,154,0.0)", align: "center" });
+      if (canUse) {
+        const ag = ctx.createLinearGradient(x, 0, x + w, 0);
+        ag.addColorStop(0, rgba(col, 0.25));
+        ag.addColorStop(0.5, col);
+        ag.addColorStop(1, rgba(col, 0.25));
+        ctx.save();
+        rr(ctx, x + 7, y + h - 4, w - 14, 2.5, 1.25);
+        ctx.clip();
+        ctx.fillStyle = ag;
+        ctx.fillRect(x, y + h - 5, w, 6);
+        ctx.restore();
       }
     }
     drawLock(ctx, cx, cy, r, color) {
@@ -7228,6 +8315,28 @@
             this.flashColor = "#ffd7b0";
           } else if (kind === "rocket") {
             this.boom(x, y, radius, kind, 0.8);
+          } else if (kind === "tank") {
+            this.boom(x, y, radius, kind, 1.35);
+            this.rings.push({ x, y, r0: radius * 0.3, r1: radius * 1.7, life: 0.42, max: 0.42, color: "#ffd479", lw: 3, flat: true, fill: 0.14, delay: 0 });
+            this.shake = Math.min(34, this.shake + 4.4);
+            this.screenFlash = Math.max(this.screenFlash, 0.07);
+            this.flashColor = "#ffe7b8";
+          } else if (kind === "artillery") {
+            this.boom(x, y, radius, kind, 1.48);
+            this.rings.push({ x, y, r0: radius * 0.25, r1: radius * 1.9, life: 0.55, max: 0.55, color: "#ffb07a", lw: 3.6, flat: true, fill: 0.16, delay: 0 });
+            this.rings.push({ x, y, r0: radius * 0.12, r1: radius * 1.15, life: 0.36, max: 0.36, color: "#fff0d2", lw: 2, flat: true, fill: 0.08, delay: 0.04 });
+            this.smoke(x, y - 6, 5, 1.15, ["#4b4b4e", "#77736e", "#a59c8e"]);
+            this.shake = Math.min(34, this.shake + 5.2);
+            this.screenFlash = Math.max(this.screenFlash, 0.08);
+            this.flashColor = "#ffe2c2";
+          } else if (kind === "atgm") {
+            this.boom(x, y, radius, kind, 1.32);
+            this.rings.push({ x, y, r0: 8, r1: 78, life: 0.34, max: 0.34, color: "#fff0c8", lw: 2.4, flat: false, fill: 0.12, delay: 0 });
+            this.shake = Math.min(34, this.shake + 3.2);
+          } else if (kind === "drone") {
+            this.boom(x, y, radius, kind, 0.72);
+            this.rings.push({ x, y, r0: 6, r1: radius * 1.45, life: 0.3, max: 0.3, color: "#8ce99a", lw: 2, flat: true, fill: 0.12, delay: 0 });
+            this.shake = Math.min(34, this.shake + 1.8);
           } else {
             this.boom(x, y, radius, kind, 0.92);
           }
@@ -7322,6 +8431,49 @@
           if (vehicle) this.debris(x, y, 4, 0.7);
           this.rings.push({ x, y, r0: 6, r1: 46, life: 0.3, max: 0.3, color: "#ffcf9a", lw: 2, flat: true, fill: 0, delay: 0 });
           this.shake = Math.min(32, this.shake + (vehicle ? 1.6 : 0.8));
+          break;
+        }
+        case "atgmLaunch": {
+          const ty = n(e.ty, y);
+          this.smoke(x, y, 5, 0.95, ["#6a6f73", "#9aa0a2", "#c4c7c4"]);
+          this.spark(x, y, 5, ["#ffd479", "#ffb347", "#fff1c4"], 100, 300, 1, 2.4);
+          this.rings.push({ x, y: y + 4, r0: 6, r1: 40, life: 0.3, max: 0.3, color: "#ffb347", lw: 2, flat: true, fill: 0, delay: 0 });
+          const tx = n(e.tx, x);
+          this.rings.push({ x: tx, y: ty + 6, r0: 44, r1: 20, life: 0.8, max: 0.8, color: "#ff8a3c", lw: 2.2, flat: true, fill: 0.08, delay: 0 });
+          break;
+        }
+        case "droneLaunch": {
+          this.rings.push({ x, y, r0: 10, r1: 54, life: 0.35, max: 0.35, color: "#8ce99a", lw: 2, flat: true, fill: 0.08, delay: 0 });
+          this.spark(x, y - 26, 4, ["#8ce99a", "#d9ffe4", "#62e4ff"], 80, 220, 1, 2);
+          break;
+        }
+        case "tankFire": {
+          const ty = n(e.ty, y);
+          this.smoke(x, y, 6, 1.05, ["#4e5459", "#7f878c", "#b4b7b5"]);
+          this.spark(x, y, 7, SPARK_COLORS, 140, 360, 1.1, 2.8);
+          this.rings.push({ x, y: y + 4, r0: 8, r1: 52, life: 0.28, max: 0.28, color: "#ffd479", lw: 2.2, flat: true, fill: 0, delay: 0 });
+          const tx = n(e.tx, x + 120);
+          this.addBeam(x, y, tx, ty, "#ffe4a8", 3, 0.12, "tracer");
+          this.shake = Math.min(34, this.shake + 3.4);
+          break;
+        }
+        case "artilleryFire": {
+          this.smoke(x, y, 8, 1.25, ["#55575a", "#8a8c8f", "#c9c5bd"]);
+          this.spark(x, y, 8, SPARK_COLORS, 160, 420, 1.2, 3);
+          this.rings.push({ x, y: y + 4, r0: 8, r1: 64, life: 0.32, max: 0.32, color: "#ff9c5a", lw: 2.4, flat: true, fill: 0, delay: 0 });
+          this.shake = Math.min(34, this.shake + 4.2);
+          break;
+        }
+        case "ewPulse": {
+          const radius = n(e.radius, 180);
+          const hit = n(e.hit, 0);
+          this.rings.push({ x, y: y + 46, r0: 12, r1: radius, life: 0.42, max: 0.42, color: "#74a8ff", lw: 3.4, flat: true, fill: 0.16, delay: 0 });
+          this.rings.push({ x, y: y + 46, r0: 6, r1: radius * 0.72, life: 0.32, max: 0.32, color: "#e6f3ff", lw: 1.6, flat: true, fill: 0, delay: 0.03 });
+          this.spark(x, y - 74, 5, ["#74a8ff", "#b9dcff", "#ffffff"], 60, 200, 1, 2.2);
+          if (hit > 0) {
+            this.screenFlash = Math.max(this.screenFlash, 0.06);
+            this.flashColor = "#a9d4ff";
+          }
           break;
         }
         case "defeat": {
@@ -7708,6 +8860,7 @@
       this.drawBeams(ctx);
       this.drawBullets(ctx, eng, t);
       this.drawShells(ctx, eng);
+      this.drawStrikes(ctx, eng, t);
       this.drawRockets(ctx, eng);
       this.drawBombs(ctx, eng);
       this.drawIncoming(ctx, eng);
@@ -7927,22 +9080,37 @@
       ctx.save();
       for (const sh of eng.shells) {
         if (sh.dead) continue;
+        const isArt = sh.kind === "artillery";
+        const delay = sh.delay || 0;
+        if (sh.t < delay) continue;
         const dist = Math.hypot(sh.x1 - sh.x0, sh.y1 - sh.y0);
-        const arc = clamp2(dist * 0.3, 70, 210);
-        const p = clamp2(sh.t / sh.dur, 0, 1);
+        const arc = clamp2(dist * (isArt ? 0.36 : 0.3), 70, isArt ? 250 : 210);
+        const p = clamp2((sh.t - delay) / sh.dur, 0, 1);
+        const k = isArt ? 1.38 : 1;
+        if (isArt) {
+          ctx.save();
+          ctx.globalAlpha = 0.36 + 0.2 * Math.sin(this.clock * 18 + sh.sid);
+          ctx.strokeStyle = "#ff9c5a";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.ellipse(sh.x1, sh.y1 + 8, 26, 11, 0, 0, TAU);
+          ctx.stroke();
+          ctx.restore();
+        }
         ctx.save();
         ctx.globalAlpha = 0.22 * (1 - 0.45 * Math.sin(Math.PI * p));
         ctx.fillStyle = "#000";
         ctx.beginPath();
-        ctx.ellipse(lerp(sh.x0, sh.x1, p), lerp(sh.y0, sh.y1, p) + 10, 9, 4, 0, 0, TAU);
+        ctx.ellipse(lerp(sh.x0, sh.x1, p), lerp(sh.y0, sh.y1, p) + 10 + (isArt ? 18 : 0), 9 * k, 4 * k, 0, 0, TAU);
         ctx.fill();
         ctx.restore();
         ctx.globalCompositeOperation = "source-over";
-        for (let i = 1; i <= 6; i++) {
-          const pos = this.shellSample(sh, p - i * 0.045, arc);
-          const size = 16 - i * 1.6;
-          ctx.globalAlpha = 0.26 * (1 - i / 8);
-          ctx.drawImage(sprite("#cfd6dd", "puff"), pos.x - size / 2, pos.y - size / 2, size, size);
+        const trailN = isArt ? 9 : 6;
+        for (let i = 1; i <= trailN; i++) {
+          const pos = this.shellSample(sh, p - i * (isArt ? 0.036 : 0.045), arc);
+          const size = (isArt ? 23 : 16) - i * 1.6;
+          ctx.globalAlpha = (isArt ? 0.34 : 0.26) * (1 - i / (trailN + 2));
+          ctx.drawImage(sprite(isArt ? "#e3c9b4" : "#cfd6dd", "puff"), pos.x - size / 2, pos.y - size / 2, size, size);
         }
         ctx.globalAlpha = 1;
         const a = this.shellSample(sh, p - 0.03, arc);
@@ -7951,11 +9119,12 @@
         ctx.save();
         ctx.translate(b.x, b.y);
         ctx.rotate(ang);
+        ctx.scale(k, k);
         ctx.fillStyle = "#2b3138";
         ctx.beginPath();
         ctx.ellipse(0, 0, 8, 4.4, 0, 0, TAU);
         ctx.fill();
-        ctx.fillStyle = "#8c98a6";
+        ctx.fillStyle = isArt ? "#ffb488" : "#8c98a6";
         ctx.fillRect(-5, -4.8, 6, 2);
         ctx.fillStyle = "#1a1f25";
         ctx.beginPath();
@@ -7967,11 +9136,196 @@
         ctx.restore();
         ctx.globalCompositeOperation = "lighter";
         ctx.globalAlpha = 0.85;
-        ctx.drawImage(sprite("#ffb23e", "glow"), b.x - 11, b.y - 11, 22, 22);
+        const gs = isArt ? 34 : 22;
+        ctx.drawImage(sprite(isArt ? "#ff9c5a" : "#ffb23e", "glow"), b.x - gs / 2, b.y - gs / 2, gs, gs);
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = "source-over";
       }
       ctx.restore();
+    }
+    strikePos(st, p) {
+      const k = clamp2(p, 0, 1);
+      if (st.kind === "atgm") {
+        const baseY = lerp(st.y0, st.y1, k);
+        const h = Math.sin(Math.PI * k) * 152 + Math.sin(Math.PI * Math.min(1, k * 2)) * 20;
+        return { x: lerp(st.x0, st.x1, k) + Math.sin(Math.PI * k) * 22, y: baseY - h };
+      }
+      return { x: lerp(st.x0, st.x1, k), y: lerp(st.y0, st.y1, k) - Math.sin(Math.PI * k) * 76 };
+    }
+    drawStrikes(ctx, eng, t) {
+      const list = eng.strikes;
+      if (!list || !list.length) return;
+      for (const st of list) {
+        if (st.dead) continue;
+        const p = clamp2(st.t / st.dur, 0, 1);
+        const pos = this.strikePos(st, p);
+        const prev = this.strikePos(st, Math.max(0, p - 0.03));
+        const ang = Math.atan2(pos.y - prev.y, pos.x - prev.x);
+        const isAtgm = st.kind === "atgm";
+        const col = isAtgm ? "#ffb347" : "#8ce99a";
+        ctx.save();
+        ctx.globalCompositeOperation = "source-over";
+        const n2 = isAtgm ? 7 : 5;
+        for (let i = 1; i <= n2; i++) {
+          const tp = this.strikePos(st, p - i * 0.036);
+          const size = (isAtgm ? 19 : 13) - i * 1.6;
+          ctx.globalAlpha = (isAtgm ? 0.34 : 0.26) * (1 - i / (n2 + 2));
+          ctx.drawImage(sprite(isAtgm ? "#ddd0bf" : "#b7dfc2", "puff"), tp.x - size / 2, tp.y - size / 2, size, size);
+        }
+        ctx.restore();
+        ctx.save();
+        const pulseA = 0.34 + 0.26 * Math.sin(t * 13 + st.sid);
+        const rr2 = isAtgm ? st.radius : st.radius;
+        ctx.globalCompositeOperation = "lighter";
+        ctx.strokeStyle = hexA(col, Math.max(0.2, pulseA));
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([6, 5]);
+        ctx.lineDashOffset = -t * 32;
+        ctx.beginPath();
+        ctx.ellipse(st.x1, st.y1 + 8, rr2, rr2 * 0.44, 0, 0, TAU);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.moveTo(st.x1 - 10, st.y1 + 8);
+        ctx.lineTo(st.x1 - 3, st.y1 + 8);
+        ctx.moveTo(st.x1 + 3, st.y1 + 8);
+        ctx.lineTo(st.x1 + 10, st.y1 + 8);
+        ctx.moveTo(st.x1, st.y1 - 2);
+        ctx.lineTo(st.x1, st.y1 + 5);
+        ctx.moveTo(st.x1, st.y1 + 11);
+        ctx.lineTo(st.x1, st.y1 + 18);
+        ctx.stroke();
+        ctx.restore();
+        ctx.save();
+        ctx.translate(pos.x, pos.y);
+        ctx.rotate(ang);
+        if (isAtgm) {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const g = ctx.createRadialGradient(-15, 0, 0, -15, 0, 26);
+          g.addColorStop(0, "rgba(255,220,150,0.95)");
+          g.addColorStop(0.45, "rgba(255,150,60,0.5)");
+          g.addColorStop(1, "rgba(255,120,40,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(-15, 0, 26, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+          ctx.fillStyle = "#ffd479";
+          ctx.beginPath();
+          ctx.moveTo(-10, -3);
+          ctx.lineTo(-25, 0);
+          ctx.lineTo(-10, 3);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#fff3cf";
+          ctx.beginPath();
+          ctx.moveTo(-10, -1.4);
+          ctx.lineTo(-18, 0);
+          ctx.lineTo(-10, 1.4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#dfe6e9";
+          ctx.beginPath();
+          ctx.moveTo(-11, -4);
+          ctx.lineTo(6, -4);
+          ctx.lineTo(15, 0);
+          ctx.lineTo(6, 4);
+          ctx.lineTo(-11, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "#1a2229";
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.fillStyle = "#ff8a3c";
+          ctx.beginPath();
+          ctx.moveTo(7, -4);
+          ctx.lineTo(15, 0);
+          ctx.lineTo(7, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#5a6670";
+          ctx.beginPath();
+          ctx.moveTo(-10, -4);
+          ctx.lineTo(-15, -9);
+          ctx.lineTo(-7, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.beginPath();
+          ctx.moveTo(-10, 4);
+          ctx.lineTo(-15, 9);
+          ctx.lineTo(-7, 4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.fillStyle = "#8c99a3";
+          ctx.fillRect(-5, -4.6, 6, 1.8);
+        } else {
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          for (const [rx, ry] of [
+            [-11, -9],
+            [9, -10],
+            [-9, 8],
+            [10, 7]
+          ]) {
+            const flick = 0.24 + 0.14 * Math.sin(t * 40 + rx * 0.7 + st.sid);
+            ctx.fillStyle = `rgba(190,235,215,${flick})`;
+            ctx.beginPath();
+            ctx.ellipse(rx, ry, 10, 3.8, 0, 0, TAU);
+            ctx.fill();
+            ctx.strokeStyle = "rgba(220,250,235,0.5)";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.ellipse(rx, ry, 10, 3.8, 0, 0, TAU);
+            ctx.stroke();
+          }
+          ctx.restore();
+          ctx.strokeStyle = "#1a2229";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(-11, -9);
+          ctx.lineTo(0, 0);
+          ctx.lineTo(9, -10);
+          ctx.moveTo(-9, 8);
+          ctx.lineTo(0, 0);
+          ctx.lineTo(10, 7);
+          ctx.stroke();
+          ctx.strokeStyle = "#68757e";
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-11, -9);
+          ctx.lineTo(0, 0);
+          ctx.lineTo(9, -10);
+          ctx.moveTo(-9, 8);
+          ctx.lineTo(0, 0);
+          ctx.lineTo(10, 7);
+          ctx.stroke();
+          ctx.fillStyle = "#48565f";
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 8, 4.6, 0, 0, TAU);
+          ctx.fill();
+          ctx.strokeStyle = "#141c22";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+          ctx.fillStyle = "#8ce99a";
+          ctx.beginPath();
+          ctx.arc(6, 0, 2.2, 0, TAU);
+          ctx.fill();
+          ctx.fillStyle = "#ff8a3c";
+          ctx.fillRect(10, -2.6, 5, 5.2);
+          ctx.save();
+          ctx.globalCompositeOperation = "lighter";
+          const g = ctx.createRadialGradient(4, 0, 0, 4, 0, 22);
+          g.addColorStop(0, "rgba(140,233,154,0.45)");
+          g.addColorStop(1, "rgba(140,233,154,0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(4, 0, 22, 0, TAU);
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.restore();
+      }
     }
     drawRockets(ctx, eng) {
       if (!eng.rockets.length) return;
@@ -10242,7 +11596,7 @@
         iconRight: true
       });
     }
-    txt(ctx, "IRON VEIL // FIELD TERMINAL v1.0", 136, H - 28, { size: 12, weight: 600, font: FONT_TECH, color: "rgba(150,172,196,0.72)", letterSpacing: 2.4 });
+    txt(ctx, "IRON VEIL // FIELD TERMINAL v1.1", 136, H - 28, { size: 12, weight: 600, font: FONT_TECH, color: "rgba(150,172,196,0.72)", letterSpacing: 2.4 });
     txt(ctx, "\xA9 2036 IRON VEIL DEFENSE INITIATIVE \xB7 ALL CHANNELS ENCRYPTED", W - 36, H - 28, {
       size: 12,
       weight: 600,
@@ -10570,7 +11924,12 @@
     flamer: "7",
     mortar: "8",
     sniper: "9",
-    railgun: "0"
+    railgun: "0",
+    atgm: "Z",
+    drone: "C",
+    ew: "V",
+    tank: "B",
+    artillery: "N"
   };
   function drawManualTabs(ctx, app) {
     for (let i = 0; i < MANUAL_TABS.length; i++) {
@@ -10654,16 +12013,16 @@
   function drawUnitManualCard(ctx, unit, x, y, w, h, t, locked) {
     const def = UNIT_DEFS[unit];
     const col = def.accent;
-    const cx = x + w / 2;
     glassChamfer(ctx, x, y, w, h, col, { cut: 12, dim: locked });
-    const cyc = y + 58;
-    const rg = ctx.createRadialGradient(cx, cyc, 4, cx, cyc, 48);
+    const icx = x + 52;
+    const icy = y + 58;
+    const rg = ctx.createRadialGradient(icx, icy, 4, icx, icy, 40);
     rg.addColorStop(0, rgba(col, locked ? 0.1 : 0.24));
     rg.addColorStop(0.65, rgba(col, 0.06));
     rg.addColorStop(1, rgba(col, 0));
     ctx.fillStyle = rg;
     ctx.beginPath();
-    ctx.arc(cx, cyc, 48, 0, TAU);
+    ctx.arc(icx, icy, 39, 0, TAU);
     ctx.fill();
     ctx.save();
     ctx.strokeStyle = rgba(col, 0.32);
@@ -10671,40 +12030,43 @@
     ctx.setLineDash([5, 5]);
     ctx.lineDashOffset = t * 4;
     ctx.beginPath();
-    ctx.arc(cx, cyc, 42, 0, TAU);
+    ctx.arc(icx, icy, 34, 0, TAU);
     ctx.stroke();
     ctx.restore();
-    drawUnitIcon(ctx, unit, cx, y + 68, 86, t * 0.4, locked ? 0.45 : 1);
-    keyCap(ctx, x + 12, y + 12, 22, 20, UNIT_HOTKEY[unit], false);
+    drawUnitIcon(ctx, unit, icx, y + 66, 66, t * 0.4, locked ? 0.45 : 1);
+    keyCap(ctx, x + 8, y + 8, 22, 18, UNIT_HOTKEY[unit], false);
     if (locked) {
-      fillRR(ctx, x + w - 88, y + 11, 76, 22, 5, "rgba(255,138,124,0.12)");
-      strokeRR(ctx, x + w - 88, y + 11, 76, 22, 5, "rgba(255,138,124,0.42)", 1);
-      txt(ctx, "\u672A\u89E3\u9501", x + w - 50, y + 26, { size: 12, weight: 600, font: FONT_BODY, color: "#ffab9c", align: "center" });
+      fillRR(ctx, x + w - 72, y + 7, 64, 20, 5, "rgba(255,138,124,0.12)");
+      strokeRR(ctx, x + w - 72, y + 7, 64, 20, 5, "rgba(255,138,124,0.42)", 1);
+      txt(ctx, "\u672A\u89E3\u9501", x + w - 40, y + 21, { size: 11.5, weight: 600, font: FONT_BODY, color: "#ffab9c", align: "center" });
     }
-    txt(ctx, def.name, cx, y + 138, { size: 28, weight: 400, font: FONT_DISPLAY, color: locked ? "#93a5b7" : "#f5f9fc", align: "center" });
-    txt(ctx, def.en, cx, y + 157, { size: 12, weight: 700, font: FONT_TECH, color: rgba(col, locked ? 0.55 : 0.95), align: "center", letterSpacing: 1.6 });
-    txt(ctx, def.role, cx, y + 178, { size: 13, weight: 600, font: FONT_BODY, color: "rgba(178,198,220,0.76)", align: "center" });
-    line(ctx, x + 22, y + 190, x + w - 22, y + 190, "rgba(150,195,230,0.1)", 1);
-    wrapText(ctx, def.desc, cx, y + 212, w - 44, 20, { size: 14, weight: 500, font: FONT_BODY, color: "rgba(206,222,238,0.9)", align: "center" }, 2);
+    const tx = x + 122;
+    const tw = w - 134;
+    txt(ctx, def.name, tx, y + 45, { size: 24, weight: 400, font: FONT_DISPLAY, color: locked ? "#93a5b7" : "#f5f9fc" });
+    txt(ctx, def.en, tx, y + 61, { size: 10, weight: 700, font: FONT_TECH, color: rgba(col, locked ? 0.55 : 0.95), letterSpacing: 1.2, maxWidth: tw });
+    if (locked) {
+      txt(ctx, `\u901A\u5173 ${def.unlockLevel - 1} \u573A\u6218\u5F79\u540E\u89E3\u9501`, tx, y + 84, { size: 12, weight: 600, font: FONT_BODY, color: "#ffb08a", maxWidth: tw });
+    } else {
+      txt(ctx, def.role, tx, y + 84, { size: 12.5, weight: 600, font: FONT_BODY, color: "rgba(178,198,220,0.76)", maxWidth: tw });
+    }
+    line(ctx, x + 14, y + 102, x + w - 14, y + 102, "rgba(150,195,230,0.1)", 1);
+    wrapText(ctx, def.desc, x + 14, y + 119, w - 28, 16, { size: 12.5, weight: 500, font: FONT_BODY, color: "rgba(206,222,238,0.9)" }, 3);
     const stats = def.stats.slice(0, 3);
     for (let i = 0; i < stats.length; i++) {
-      const by = y + 252 + i * 19;
-      txt(ctx, stats[i].label, x + 26, by, { size: 13.5, weight: 500, font: FONT_BODY, color: "rgba(160,182,205,0.78)" });
-      txt(ctx, stats[i].value, x + w - 26, by, { size: 14.5, weight: 600, font: FONT_TECH, color: "#e9f2fa", align: "right" });
+      const by = y + 168 + i * 15;
+      txt(ctx, stats[i].label, x + 16, by, { size: 12, weight: 500, font: FONT_BODY, color: "rgba(160,182,205,0.78)" });
+      txt(ctx, stats[i].value, x + w - 16, by, { size: 12.5, weight: 600, font: FONT_TECH, color: "#e9f2fa", align: "right", maxWidth: w - 110 });
     }
-    fillRR(ctx, x + 16, y + h - 42, w - 32, 30, 6, "rgba(255,255,255,0.045)");
-    strokeRR(ctx, x + 16, y + h - 42, w - 32, 30, 6, "rgba(150,195,230,0.12)", 1);
-    txt(ctx, `\u9020\u4EF7 $${def.cost}`, x + 28, y + h - 21, { size: 14, weight: 700, font: FONT_BODY, color: locked ? "#9aa9b7" : "#ffd479" });
-    txt(ctx, `\u51B7\u5374 ${def.cooldown} \u79D2`, x + w - 28, y + h - 21, { size: 13.5, weight: 600, font: FONT_BODY, color: "#b9cde0", align: "right" });
-    if (locked) {
-      txt(ctx, `\u901A\u5173 ${def.unlockLevel - 1} \u573A\u6218\u5F79\u540E\u89E3\u9501`, cx, y + 180, { size: 12.5, weight: 600, font: FONT_BODY, color: "#ffb08a", align: "center" });
-    }
+    fillRR(ctx, x + 12, y + h - 30, w - 24, 23, 5, "rgba(255,255,255,0.045)");
+    strokeRR(ctx, x + 12, y + h - 30, w - 24, 23, 5, "rgba(150,195,230,0.12)", 1);
+    txt(ctx, `\u9020\u4EF7 $${def.cost}`, x + 22, y + h - 13, { size: 13, weight: 700, font: FONT_BODY, color: locked ? "#9aa9b7" : "#ffd479" });
+    txt(ctx, `\u51B7\u5374 ${def.cooldown} \u79D2`, x + w - 22, y + h - 13, { size: 12.5, weight: 600, font: FONT_BODY, color: "#b9cde0", align: "right" });
   }
   function drawManualUnits(ctx, app) {
     const gapX = 16;
     const gapY = 14;
     const cw = (MAN_IN.w - 4 * gapX) / 5;
-    const ch = (MAN_IN.h - gapY) / 2;
+    const ch = (MAN_IN.h - 2 * gapY) / 3;
     for (let i = 0; i < UNIT_ORDER.length; i++) {
       const col = i % 5;
       const row = Math.floor(i / 5);
@@ -10814,16 +12176,16 @@
       body: "\u5F00\u5C40\u5148\u5728\u9760\u540E\u7684\u683C\u4F4D\u90E8\u7F72 2\u20134 \u8F86\u8865\u7ED9\u8F66\uFF0C\u9996\u6B21 5 \u79D2\u540E\u5F00\u59CB\u4EA7\u51FA\u3001\u4E4B\u540E\u6BCF 8 \u79D2 +$25\u3002\u8D8A\u65E9\u90E8\u7F72\uFF0C\u6574\u5C40\u53EF\u591A\u51FA\u6570\u767E\u519B\u8D39\u3002"
     },
     {
-      title: "\u6784\u7B51\u7EB5\u6DF1\uFF0C\u522B\u628A\u6240\u6709\u5355\u4F4D\u5806\u5728\u6700\u524D",
-      body: "\u76FE\u536B\u4E0E\u673A\u67AA\u624B\u653E\u5728\u7B2C 5\u20137 \u5217\u5438\u6536\u4F24\u5BB3\uFF1B\u6B65\u67AA\u5175\u3001\u6DB2\u6C2E\u6B65\u67AA\u624B\u4E0E\u72D9\u51FB\u624B\u653E\u5728\u7B2C 2\u20134 \u5217\u6301\u7EED\u8F93\u51FA\uFF1B\u8FEB\u51FB\u70AE\u4E0E\u7535\u78C1\u70AE\u653E\u5728\u7B2C 0\u20131 \u5217\u6700\u5B89\u5168\u7684\u4F4D\u7F6E\u3002"
+      title: "\u6784\u7B51\u7EB5\u6DF1\uFF0C\u91CD\u7532\u4E0E\u706B\u70AE\u5206\u5DE5",
+      body: "\u76FE\u536B\u4E0E\u4E3B\u6218\u5766\u514B\u5361\u5728\u7B2C 5\u20137 \u5217\u5438\u6536\u4F24\u5BB3\uFF1B\u6B65\u67AA\u5175\u3001\u6DB2\u6C2E\u3001\u72D9\u51FB\u624B\u4E0E\u653B\u9876\u5BFC\u5F39\u7EC4\u653E\u7B2C 2\u20134 \u5217\uFF1B\u8FEB\u51FB\u70AE\u3001\u7535\u78C1\u70AE\u4E0E\u81EA\u884C\u706B\u70AE\u85CF\u7B2C 0\u20131 \u5217\u3002"
     },
     {
       title: "\u4E94\u8DEF\u5206\u5DE5\uFF0C\u4E0D\u7559\u77ED\u677F\u901A\u9053",
       body: "\u6BCF\u6761\u901A\u9053\u81F3\u5C11\u4FDD\u8BC1\u4E00\u540D\u6301\u7EED\u8F93\u51FA\u3002\u91CD\u88C5\u654C\u4EBA\u9891\u7E41\u7684\u901A\u9053\u8865\u72D9\u51FB\u624B\u3001\u5730\u96F7\u4E0E\u7535\u78C1\u70AE\uFF1B\u4E00\u65E6\u67D0\u8DEF\u88AB\u7A81\u7834\uFF0C\u7ACB\u5373\u7528\u7A7A\u88AD\u6216\u8FD1\u9632\u70AE\u515C\u5E95\u3002"
     },
     {
-      title: "\u51CF\u901F\u5373\u662F\u589E\u4F24",
-      body: "\u6DB2\u6C2E\u6B65\u67AA\u624B\u51CF\u901F 50%\uFF0C\u55B7\u706B\u5175\u6BCF 0.2 \u79D2\u707C\u70E7\u5E76\u70B9\u71C3\u3002\u5148\u7528\u51CF\u901F\u4E0E\u76FE\u536B\u628A\u654C\u7FA4\u538B\u5728\u5C04\u7A0B\u5185\uFF0C\u518D\u8BA9\u8FEB\u51FB\u70AE\u3001\u7A7A\u88AD\u8986\u76D6\uFF0C\u8303\u56F4\u4F24\u5BB3\u624D\u80FD\u6253\u6EE1\u3002"
+      title: "\u51CF\u901F\u805A\u602A\uFF0C\u8303\u56F4\u706B\u529B\u7FFB\u500D",
+      body: "\u6DB2\u6C2E\u6B65\u67AA\u624B\u51CF\u901F 50%\uFF0C\u914D\u5408\u76FE\u536B\u628A\u654C\u7FA4\u538B\u5728\u5C04\u7A0B\u5185\uFF1B\u8FEB\u51FB\u70AE\u3001\u55B7\u706B\u5175\u3001\u81EA\u884C\u706B\u70AE\u4E0E\u7A7A\u88AD\u8986\u76D6\u540C\u4E00\u7247\u533A\u57DF\uFF0C\u8303\u56F4\u4F24\u5BB3\u624D\u80FD\u6253\u6EE1\u3002"
     },
     {
       title: "\u5730\u96F7\u8981\u63D0\u524D\u9884\u57CB",
@@ -10840,10 +12202,19 @@
     {
       title: "\u8FD1\u9632\u70AE\u4E0E\u5229\u7EF4\u5766",
       body: "\u6BCF\u8DEF\u8FD1\u9632\u70AE\u53EA\u4F1A\u62E6\u622A\u4E00\u6B21\uFF0C\u89E6\u53D1\u540E\u5373\u5931\u53BB\u4E09\u661F\u8D44\u683C\u3002\u5229\u7EF4\u5766\u5728 66% / 33% \u8840\u91CF\u8FDB\u5165\u65B0\u9636\u6BB5\u5E76\u53EC\u5524\u63F4\u519B\uFF0C\u628A EMP \u4E0E\u7A7A\u88AD\u7559\u5230\u6838\u5FC3\u66B4\u9732\u65F6\u3002"
+    },
+    {
+      title: "\u7535\u5B50\u538B\u5236\uFF0C\u8BA9\u9AD8\u79D1\u6280\u654C\u4EBA\u54D1\u706B",
+      body: "\u7535\u5B50\u6218\u8F66\u8986\u76D6\u672C\u8DEF\u4E0E\u76F8\u90BB\u4E24\u8DEF\uFF1A\u51BB\u7ED3\u7206\u7834\u5175\u5F15\u4FE1\uFF0C\u8BA9\u706B\u7BAD\u5175\u4E0E\u9996\u9886\u5BFC\u5F39\u65E0\u6CD5\u9501\u5B9A\uFF0C\u5E76\u5468\u671F\u91CA\u653E\u8109\u51B2\u7729\u6655\uFF1B\u88AB EMP \u762B\u75EA\u65F6\u540C\u65F6\u5931\u53BB\u5E72\u6270\u80FD\u529B\u3002"
+    },
+    {
+      title: "\u653B\u9876\u4E0E\u65E0\u4EBA\u8702\u7FA4\uFF0C\u73B0\u4EE3\u4F5C\u6218\u4F53\u7CFB",
+      body: "\u653B\u9876\u5BFC\u5F39\u7EC4\u4E13\u6253\u88C5\u7532\uFF08\u76FE\u536B / \u91CD\u88C5\u5175 / \u7CBE\u82F1 / \u9996\u9886 \xD71.6\uFF09\uFF1B\u65E0\u4EBA\u673A\u8702\u7FA4\u5168\u573A\u9501\u5B9A\u6700\u63A5\u8FD1\u9632\u7EBF\u7684\u4E0D\u540C\u76EE\u6807\uFF1B\u81EA\u884C\u706B\u70AE\u4E09\u8F6E\u9F50\u5C04\u81EA\u52A8\u8986\u76D6\u6700\u5BC6\u654C\u7FA4\u3002"
     }
   ];
   var KEY_ROWS = [
-    { key: "1 \u2013 0", label: "\u9009\u62E9\u90E8\u7F72\u5355\u4F4D\u5361\uFF08\u51B7\u5374\u4E2D\u6216\u519B\u8D39\u4E0D\u8DB3\u65F6\u65E0\u6CD5\u4F7F\u7528\uFF09" },
+    { key: "1 \u2013 0", label: "\u9009\u62E9\u524D 10 \u5F20\u90E8\u7F72\u5355\u4F4D\u5361\uFF08Z\u2013N \u9009\u7B2C 11\u201315 \u5F20\uFF09" },
+    { key: "Z C V B N", label: "\u653B\u9876 / \u65E0\u4EBA\u673A / \u7535\u5B50\u6218 / \u5766\u514B / \u81EA\u884C\u706B\u70AE" },
     { key: "Q W E", label: "\u7A7A\u88AD\uFF08\u518D\u70B9\u843D\u70B9\uFF09 / EMP \u8109\u51B2 / \u6218\u5730\u7EF4\u4FEE" },
     { key: "X", label: "\u56DE\u6536\u6A21\u5F0F \xB7 \u70B9\u51FB\u5DF2\u90E8\u7F72\u5355\u4F4D\u8FD4\u8FD8 50% \u519B\u8D39" },
     { key: "\u9F20\u6807\u5DE6\u952E", label: "\u90E8\u7F72\u5355\u4F4D\u3001\u91CA\u653E\u652F\u63F4\u3001\u62FE\u53D6\u8865\u7ED9\u7BB1" },
@@ -10856,26 +12227,28 @@
     {
       tags: [
         { t: "\u6DB2\u6C2E\u6B65\u67AA\u624B", c: "#62e4ff" },
-        { t: "\u8FEB\u51FB\u70AE / \u55B7\u706B\u5175", c: "#ffb23e" }
+        { t: "\u81EA\u884C\u706B\u70AE / \u8FEB\u51FB\u70AE", c: "#ffb23e" }
       ],
-      title: "\u51CF\u901F\u805A\u602A \xB7 \u8303\u56F4\u4F24\u5BB3\u62C9\u6EE1",
-      desc: "\u6DB2\u6C2E\u51CF\u901F 50% \u8BA9\u654C\u4EBA\u6324\u5728\u7206\u70B8\u4E2D\u5FC3\uFF0C\u8FEB\u51FB\u70AE\u4E0E\u55B7\u706B\u5175\u7684\u8303\u56F4\u8F93\u51FA\u6210\u500D\u653E\u5927\u3002"
+      title: "\u51CF\u901F\u805A\u602A \xB7 \u8FDC\u7A0B\u8986\u76D6\u62C9\u6EE1",
+      desc: "\u6DB2\u6C2E\u51CF\u901F 50% \u628A\u654C\u7FA4\u538B\u5728\u7206\u70B8\u4E2D\u5FC3\uFF0C\u8FEB\u51FB\u70AE\u4E0E\u81EA\u884C\u706B\u70AE\u7684\u4E09\u8F6E\u9F50\u5C04\u6210\u500D\u653E\u5927\u3002"
     },
     {
       tags: [
         { t: "EMP \u8109\u51B2", c: "#9fe8ff" },
+        { t: "\u7535\u5B50\u6218\u8F66", c: "#74a8ff" },
         { t: "\u8F68\u9053\u7535\u78C1\u70AE", c: "#b48cff" }
       ],
-      title: "\u5168\u573A\u762B\u75EA \xB7 \u8D2F\u7A7F\u6574\u6761\u901A\u9053",
-      desc: "EMP \u762B\u75EA 4.5 \u79D2\u5E76\u6253\u65AD\u9996\u9886\u52A8\u4F5C\uFF0C\u7535\u78C1\u70AE\u84C4\u529B 0.55 \u79D2\u540E\u8D2F\u7A7F\u6574\u6761\u901A\u9053\u3002"
+      title: "\u8F6F\u786C\u538B\u5236 \xB7 \u8D2F\u7A7F\u6574\u6761\u901A\u9053",
+      desc: "EMP \u4E0E\u7535\u5B50\u6218\u8F66\u4EE4\u706B\u7BAD\u5175\u3001\u7206\u7834\u5175\u548C\u9996\u9886\u5BFC\u5F39\u762B\u75EA\uFF0C\u7535\u78C1\u70AE\u84C4\u529B\u540E\u8D2F\u7A7F\u6574\u6761\u901A\u9053\u3002"
     },
     {
       tags: [
-        { t: "\u53CD\u5766\u514B\u5730\u96F7", c: "#ffb23e" },
-        { t: "\u72D9\u51FB\u624B", c: "#8fe89a" }
+        { t: "\u653B\u9876\u5BFC\u5F39\u7EC4", c: "#ffb347" },
+        { t: "\u65E0\u4EBA\u673A\u8702\u7FA4", c: "#8ce99a" },
+        { t: "\u4E3B\u6218\u5766\u514B", c: "#c5d18a" }
       ],
-      title: "\u9884\u57CB\u622A\u6740 \xB7 \u4E13\u6CBB\u91CD\u88C5\u4E0E\u706B\u7BAD\u5175",
-      desc: "\u5730\u96F7 5 \u79D2\u5E03\u9632\uFF0C\u5BF9\u9996\u9886 1200 \u4F24\u5BB3\uFF1B\u72D9\u51FB\u624B\u4F18\u5148\u70B9\u6740\u706B\u7BAD\u5175\u4E0E\u7CBE\u82F1\u536B\u961F\u3002"
+      title: "\u53CD\u88C5\u7532 \xB7 \u5168\u57DF\u8865\u6F0F",
+      desc: "\u653B\u9876\u5BF9\u88C5\u7532 \xD71.6\uFF0C\u65E0\u4EBA\u673A\u540C\u65F6\u70B9\u6740\u4E0D\u540C\u76EE\u6807\uFF0C\u4E3B\u6218\u5766\u514B\u51CF\u4F24 35% \u9876\u5728\u524D\u6392\u3002"
     }
   ];
   function tagPill(ctx, text, x, yTop, color) {
@@ -10894,7 +12267,7 @@
     const gapX = 14;
     const gapY = 12;
     const cw = (lw - gapX) / 2;
-    const ch = (MAN_IN.h - 3 * gapY) / 4;
+    const ch = (MAN_IN.h - 4 * gapY) / 5;
     for (let i = 0; i < TACTIC_TIPS.length; i++) {
       const col = i % 2;
       const row = Math.floor(i / 2);
@@ -10905,12 +12278,12 @@
       const ng = ctx.createLinearGradient(x + 16, y + 16, x + 66, y + 42);
       ng.addColorStop(0, "rgba(255,178,62,0.22)");
       ng.addColorStop(1, "rgba(255,178,62,0.04)");
-      fillRR(ctx, x + 16, y + 14, 46, 30, 6, ng);
-      strokeRR(ctx, x + 16, y + 14, 46, 30, 6, "rgba(255,178,62,0.4)", 1);
-      txt(ctx, `0${i + 1}`, x + 39, y + 36, { size: 19, weight: 700, font: FONT_TECH, color: "#ffd479", align: "center" });
-      txt(ctx, tip.title, x + 74, y + 38, { size: 23, weight: 400, font: FONT_DISPLAY, color: "#f5f9fc", maxWidth: cw - 94 });
-      line(ctx, x + 18, y + 54, x + cw - 18, y + 54, "rgba(150,195,230,0.1)", 1);
-      wrapText(ctx, tip.body, x + 20, y + 80, cw - 40, 21.5, { size: 14.5, weight: 500, font: FONT_BODY, color: "rgba(202,219,236,0.9)" }, 4);
+      fillRR(ctx, x + 16, y + 12, 42, 26, 6, ng);
+      strokeRR(ctx, x + 16, y + 12, 42, 26, 6, "rgba(255,178,62,0.4)", 1);
+      txt(ctx, `${i + 1 < 10 ? "0" : ""}${i + 1}`, x + 37, y + 31, { size: 17, weight: 700, font: FONT_TECH, color: "#ffd479", align: "center" });
+      txt(ctx, tip.title, x + 68, y + 33, { size: 21, weight: 400, font: FONT_DISPLAY, color: "#f5f9fc", maxWidth: cw - 84 });
+      line(ctx, x + 18, y + 46, x + cw - 18, y + 46, "rgba(150,195,230,0.1)", 1);
+      wrapText(ctx, tip.body, x + 20, y + 68, cw - 40, 19, { size: 13.5, weight: 500, font: FONT_BODY, color: "rgba(202,219,236,0.9)" }, 3);
     }
     const rx = 1040;
     const rw = 488;
@@ -11134,6 +12507,7 @@
       ctx.save();
       ctx.translate(sh.x, sh.y);
       this.fx.drawGround(ctx, eng, t);
+      this.drawEwFields(ctx, eng, t);
       this.drawCrates(ctx, app, eng, t);
       this.drawGroundOverlays(ctx, app, eng, t);
       this.drawActors(ctx, eng, t);
@@ -11157,6 +12531,61 @@
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
       ctx.restore();
+    }
+    // ---------------------------------------------------------- EW fields
+    drawEwFields(ctx, eng, t) {
+      for (const u of eng.units) {
+        if (u.dead || u.type !== "ew") continue;
+        const reachX = u.x - 24;
+        const rows = [
+          [u.row, 1],
+          [u.row - 1, 0.55],
+          [u.row + 1, 0.55]
+        ];
+        for (const [row, strength] of rows) {
+          if (row < 0 || row > 4) continue;
+          const cy = centerY(row);
+          const fade = (0.52 + 0.18 * Math.sin(t * 2.6 + row * 1.3 + u.uid)) * strength;
+          ctx.save();
+          const g = ctx.createLinearGradient(GRID_X, 0, Math.max(reachX, GRID_X + 1), 0);
+          g.addColorStop(0, "rgba(116,168,255,0)");
+          g.addColorStop(0.55, `rgba(116,168,255,${0.045 * fade})`);
+          g.addColorStop(1, `rgba(116,168,255,${0.17 * fade})`);
+          ctx.fillStyle = g;
+          ctx.fillRect(GRID_X, cy - CELL_H / 2 + 5, Math.max(0, reachX - GRID_X), CELL_H - 10);
+          const sweep = (t * 0.45 + row * 0.17) % 1;
+          ctx.fillStyle = `rgba(170,212,255,${0.14 * fade * (1 - sweep)})`;
+          const sw = (reachX - GRID_X) * sweep;
+          ctx.fillRect(GRID_X + sw, cy - CELL_H / 2 + 8, 3, CELL_H - 16);
+          ctx.strokeStyle = `rgba(140,190,255,${0.6 * fade})`;
+          ctx.lineWidth = 1.6;
+          ctx.setLineDash([8, 7]);
+          ctx.lineDashOffset = t * 22;
+          ctx.beginPath();
+          ctx.moveTo(reachX, cy - CELL_H / 2 + 9);
+          ctx.lineTo(reachX, cy + CELL_H / 2 - 16);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          for (let i = 0; i < 3; i++) {
+            const ty = cy - 24 + i * 22 + Math.sin(t * 6 + i * 2 + row) * 4;
+            ctx.beginPath();
+            ctx.moveTo(reachX - 6, ty);
+            ctx.lineTo(reachX + 6, ty + Math.sin(t * 11 + i) * 4);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        const c = (t * 0.9 + u.uid * 0.13) % 1;
+        const rr2 = 20 + c * 72;
+        ctx.strokeStyle = `rgba(116,168,255,${0.34 * (1 - c)})`;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.ellipse(u.x, u.y + 4, rr2, rr2 * 0.38, 0, 0, TAU);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
     // ------------------------------------------------------------- crates
     drawCrates(ctx, app, eng, t) {
@@ -11823,7 +13252,12 @@
         pickup: 0.04,
         deploy: 0.05,
         click: 0.03,
-        wave: 0.2
+        wave: 0.2,
+        tankFire: 0.08,
+        artilleryFire: 0.08,
+        atgmLaunch: 0.06,
+        droneLaunch: 0.05,
+        ewPulse: 0.12
       };
       const gap = minGap[name] ?? 0.02;
       const last = this.lastPlay.get(name) ?? -10;
@@ -11888,6 +13322,31 @@
         case "mortarFire":
           this.tone(bus, t, 130, 0.26, "sine", 0.36 * v, { to: 46 });
           this.noise(bus, t, 0.2, 0.2 * v, "lowpass", 480, { to: 140 });
+          break;
+        case "tankFire":
+          this.tone(bus, t, 95, 0.34, "sine", 0.46 * v, { to: 36 });
+          this.tone(bus, t, 62, 0.26, "sawtooth", 0.14 * v, { to: 32, cut: 520 });
+          this.noise(bus, t, 0.24, 0.26 * v, "lowpass", 1100, { to: 140 });
+          this.noise(bus, t, 0.07, 0.16 * v, "highpass", 1900);
+          break;
+        case "artilleryFire":
+          this.tone(bus, t, 108, 0.46, "sine", 0.5 * v, { to: 30 });
+          this.noise(bus, t, 0.36, 0.28 * v, "lowpass", 720, { to: 100 });
+          this.tone(bus, t + 0.06, 260, 0.05, "square", 0.05 * v, { to: 120, cut: 1400 });
+          break;
+        case "atgmLaunch":
+          this.noise(bus, t, 0.36, 0.16 * v, "bandpass", 520, { to: 2500, q: 0.6, attack: 0.08 });
+          this.tone(bus, t, 210, 0.3, "sawtooth", 0.06 * v, { to: 660, cut: 1500 });
+          break;
+        case "droneLaunch":
+          this.tone(bus, t, 840, 0.1, "square", 0.035 * v, { to: 1320, cut: 2600 });
+          this.tone(bus, t + 0.08, 1180, 0.09, "triangle", 0.05 * v, { to: 920, cut: 2800 });
+          this.noise(bus, t, 0.14, 0.05 * v, "highpass", 2400);
+          break;
+        case "ewPulse":
+          this.tone(bus, t, 1650, 0.36, "sawtooth", 0.11 * v, { to: 170, cut: 2600, cutTo: 420 });
+          this.tone(bus, t + 0.04, 78, 0.32, "sine", 0.26 * v, { to: 46 });
+          this.noise(bus, t, 0.24, 0.09 * v, "bandpass", 1900, { to: 520, q: 0.5 });
           break;
         case "snipe":
           this.noise(bus, t, 0.09, 0.22 * v, "highpass", 2300);
@@ -12622,6 +14081,21 @@
         case "mortarFire":
           audio.play("mortarFire", 0.78);
           break;
+        case "atgmLaunch":
+          audio.play("atgmLaunch", 0.82);
+          break;
+        case "droneLaunch":
+          audio.play("droneLaunch", 0.6);
+          break;
+        case "tankFire":
+          audio.play("tankFire", 0.9);
+          break;
+        case "artilleryFire":
+          audio.play("artilleryFire", 0.86);
+          break;
+        case "ewPulse":
+          audio.play("ewPulse", 0.72);
+          break;
         case "snipe":
           audio.play("snipe", 0.82);
           break;
@@ -12640,7 +14114,11 @@
         case "explosion": {
           const kind = String(ev.kind ?? "");
           if (kind === "mortar") audio.play("explosion", 0.55);
+          else if (kind === "artillery") audio.play("explosionBig", 0.72);
           else if (kind === "rocket") audio.play("explosion", 0.72);
+          else if (kind === "drone") audio.play("explosion", 0.62);
+          else if (kind === "atgm") audio.play("explosionBig", 0.7);
+          else if (kind === "tank") audio.play("explosionBig", 0.78);
           else audio.play("explosionBig", 0.8);
           break;
         }
@@ -13039,13 +14517,14 @@
       }
       if (e.repeat) return;
       if (this.screen === "game" && this.modal === "none" && !this.result) {
-        if (k.length === 1 && k >= "0" && k <= "9") {
-          const idx = k === "0" ? 9 : Number(k) - 1;
-          const unit = UNIT_ORDER[idx];
-          if (unit) this.selectUnitCard(unit);
-          return;
-        }
         const up = k.toUpperCase();
+        if (k.length === 1) {
+          const card = UNIT_CARDS.find((c) => c.hotkey === up);
+          if (card) {
+            this.selectUnitCard(card.unit);
+            return;
+          }
+        }
         if (up === "Q") this.useSupportCard("airstrike");
         else if (up === "W") this.useSupportCard("emp");
         else if (up === "E") this.useSupportCard("repair");
